@@ -1,0 +1,1410 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rêdûr Foodstuffs B2B — بوابة طلبات الجملة</title>
+  <style>
+    :root {
+      --primary: #14532d;
+      --primary-light: #166534;
+      --primary-soft: #dcfce7;
+      --accent: #b45309;
+      --accent-soft: #fef3c7;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --danger: #b91c1c;
+      --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Arabic", Tahoma, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+    }
+
+    .topbar {
+      background: linear-gradient(135deg, #052e16 0%, #14532d 65%, #166534 100%);
+      color: #fff;
+      padding: 14px 24px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.14);
+    }
+
+    .topbar-inner {
+      max-width: 1380px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-badge {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 8px 14px;
+      border-radius: 12px;
+      font-weight: 800;
+      font-size: 1.15rem;
+      letter-spacing: 0.5px;
+    }
+
+    .brand-meta h1 {
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    .brand-meta p {
+      font-size: 0.78rem;
+      opacity: 0.85;
+    }
+
+    .topbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 8px 14px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.18s ease;
+      font-family: inherit;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn-light {
+      background: rgba(255, 255, 255, 0.15);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+
+    .btn-light:hover {
+      background: rgba(255, 255, 255, 0.24);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-light);
+    }
+
+    .btn-accent {
+      background: #f59e0b;
+      color: #111827;
+    }
+
+    .btn-accent:hover {
+      background: #fbbf24;
+    }
+
+    .btn-outline {
+      background: #fff;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-outline:hover {
+      background: #f1f5f9;
+    }
+
+    .btn-danger {
+      background: #fee2e2;
+      color: var(--danger);
+    }
+
+    .btn-sm {
+      padding: 5px 10px;
+      font-size: 0.78rem;
+      border-radius: 8px;
+    }
+
+    .form-group {
+      margin-bottom: 13px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 5px;
+      color: #334155;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-family: inherit;
+      background: #fff;
+      color: var(--text);
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(22, 101, 52, 0.12);
+    }
+
+    .main-container {
+      max-width: 1380px;
+      margin: 22px auto;
+      padding: 0 20px 60px;
+    }
+
+    .stats-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .stat-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .stat-card .label {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .stat-card .value {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-top: 2px;
+    }
+
+    .controls-panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+
+    .search-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .search-box {
+      flex: 1 1 280px;
+      position: relative;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 10px 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.92rem;
+      font-family: inherit;
+    }
+
+    .category-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .cat-pill {
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      color: #334155;
+      transition: all 0.15s ease;
+      font-family: inherit;
+    }
+
+    .cat-pill.active,
+    .cat-pill:hover {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: 1fr 390px;
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (max-width: 1080px) {
+      .workspace-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .table-wrap {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    th {
+      background: #f1f5f9;
+      color: #334155;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 12px 10px;
+      text-align: right;
+      border-bottom: 1px solid var(--border);
+    }
+
+    html[dir="ltr"] th,
+    html[dir="ltr"] td {
+      text-align: left;
+    }
+
+    td {
+      padding: 11px 10px;
+      border-bottom: 1px solid #f1f5f9;
+      font-size: 0.86rem;
+      vertical-align: middle;
+    }
+
+    tr:hover td {
+      background: #f8fafc;
+    }
+
+    .code-badge {
+      display: inline-block;
+      background: #e2e8f0;
+      color: #1e293b;
+      font-weight: 700;
+      font-size: 0.76rem;
+      padding: 2px 7px;
+      border-radius: 6px;
+    }
+
+    .prod-thumb {
+      width: 42px;
+      height: 42px;
+      border-radius: 8px;
+      object-fit: cover;
+      border: 1px solid var(--border);
+      background: #f1f5f9;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+
+    .prod-cell {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .prod-sub {
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    .price-unit {
+      color: var(--muted);
+      font-size: 0.8rem;
+    }
+
+    .price-case {
+      font-weight: 800;
+      color: var(--primary);
+      font-size: 0.92rem;
+    }
+
+    .qty-input {
+      width: 68px;
+      padding: 6px 8px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      text-align: center;
+      font-weight: 700;
+      font-size: 0.86rem;
+      font-family: inherit;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 14px;
+    }
+
+    .prod-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .prod-card-img {
+      width: 100%;
+      height: 120px;
+      border-radius: 10px;
+      object-fit: cover;
+      background: #f1f5f9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      color: var(--muted);
+      border: 1px solid var(--border);
+    }
+
+    .cart-panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      position: sticky;
+      top: 78px;
+    }
+
+    .cart-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 12px;
+    }
+
+    .cart-items {
+      max-height: 290px;
+      overflow-y: auto;
+      margin-bottom: 14px;
+    }
+
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 0;
+      border-bottom: 1px dashed #e2e8f0;
+      font-size: 0.84rem;
+    }
+
+    .summary-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 14px;
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.86rem;
+      margin-bottom: 6px;
+    }
+
+    .summary-row.total {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--primary);
+      border-top: 1px solid var(--border);
+      padding-top: 8px;
+      margin-top: 6px;
+      margin-bottom: 0;
+    }
+
+    .action-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 220;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: #fff;
+      border-radius: 16px;
+      max-width: 780px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 24px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.25);
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+
+    .invoice-sheet {
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 20px;
+      background: #fff;
+    }
+
+    .invoice-top {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      border-bottom: 2px solid var(--primary);
+      padding-bottom: 14px;
+      margin-bottom: 16px;
+    }
+
+    @media print {
+      body * {
+        visibility: hidden;
+      }
+      #invoicePrintArea, #invoicePrintArea * {
+        visibility: visible;
+      }
+      #invoicePrintArea {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        box-shadow: none;
+        border: none;
+      }
+    }
+  </style>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#14532d" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Rêdûr B2B" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
+</head>
+<body>
+
+  <!-- الشريط العلوي -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-badge">RÊDÛR</div>
+        <div class="brand-meta">
+          <h1 id="topTitle">منصة مبيعات الجملة — Rêdûr Foodstuffs (Rewi AB)</h1>
+          <p id="topSubtitle">قائمة 11.2026 • الطلبات تُرسل إلى reduraustria@gmail.com • +4369020016299</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <button class="btn btn-light btn-sm" id="btnInstallApp" style="display:none;" onclick="installPwaApp()">تثبيت التطبيق</button>
+        <button class="btn btn-light btn-sm" onclick="toggleViewMode()" id="btnViewMode">عرض البطاقات</button>
+        <button class="btn btn-light btn-sm" onclick="toggleLang()" id="btnLang">Deutsch</button>
+        <button class="btn btn-accent btn-sm" onclick="openAdminModal()" id="btnAdmin">الإدارة / الأسعار والصور</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- المحتوى الرئيسي -->
+  <main class="main-container">
+    <div class="stats-bar">
+      <div class="stat-card">
+        <div class="label" id="statTotalItemsLbl">إجمالي الأصناف المتوفرة</div>
+        <div class="value" id="statTotalItems">153</div>
+      </div>
+      <div class="stat-card">
+        <div class="label" id="statShownItemsLbl">الأصناف المعروضة حالياً</div>
+        <div class="value" id="statShownItems">153</div>
+      </div>
+      <div class="stat-card">
+        <div class="label" id="statCartCountLbl">أصناف مختارة في الفاتورة</div>
+        <div class="value" id="statCartCount">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="label" id="statCartTotalLbl">إجمالي الفاتورة المبدئي</div>
+        <div class="value" id="statCartTotal">0,00 €</div>
+      </div>
+    </div>
+
+    <section class="controls-panel">
+      <div class="search-row">
+        <div class="search-box">
+          <input id="searchInput" type="text" placeholder="ابحث باسم المادة أو رقم الكود (مثال: رز، زيتون، مكدوس، 73)..." oninput="renderCatalog()" />
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-outline btn-sm" onclick="resetFilters()" id="btnResetFilters">إعادة ضبط الفلاتر</button>
+        </div>
+      </div>
+      <div class="category-pills" id="categoryPills"></div>
+    </section>
+
+    <div class="workspace-grid">
+      <!-- جدول أو بطاقات المنتجات -->
+      <div id="catalogContainer"></div>
+
+      <!-- سلة الطلبات والفاتورة -->
+      <aside class="cart-panel">
+        <div class="cart-header">
+          <h2 id="cartTitle" style="font-size:1.05rem;">فاتورة الطلب (Bestellung)</h2>
+          <button class="btn btn-danger btn-sm" onclick="clearCart()" id="btnClearCart">تفريغ</button>
+        </div>
+
+        <div class="form-group">
+          <label id="lblCustomerCompany">اسم السوبرماركت / الشركة</label>
+          <input id="customerCompany" type="text" class="form-control" placeholder="مثال: سوبرماركت النور - فيينا" oninput="saveCustomerInfo()" />
+        </div>
+
+        <div class="form-group">
+          <label id="lblCustomerUid">رقم الضريبة (UID-Nummer)</label>
+          <input id="customerUid" type="text" class="form-control" placeholder="ATU12345678" oninput="saveCustomerInfo()" />
+        </div>
+
+        <div class="form-group">
+          <label id="lblCustomerEmail">البريد الإلكتروني للزبون (لاستلام نسخة الفاتورة)</label>
+          <input id="customerEmail" type="email" class="form-control" placeholder="shop@example.at" oninput="saveCustomerInfo()" />
+        </div>
+
+        <div class="form-group">
+          <label id="lblTaxMode">نظام الضريبة (USt. Österreich)</label>
+          <select id="taxModeSelect" class="form-control" onchange="renderCart()">
+            <option value="standard">الضريبة النمساوية القياسية (10% غذاء / 20% محارم)</option>
+            <option value="eu_exempt">إعفاء ضريبي EU (0% Reverse Charge - UID صالح)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label id="lblShippingAddress">عنوان الشحن / ملاحظات التسليم</label>
+          <input id="shippingNotes" type="text" class="form-control" placeholder="عنوان المحل أو موعد التوصيل..." />
+        </div>
+
+        <div id="cartItemsList" class="cart-items"></div>
+
+        <div class="summary-box">
+          <div class="summary-row">
+            <span id="lblSubtotal">المجموع الصافي (Netto):</span>
+            <strong id="cartNetto">0,00 €</strong>
+          </div>
+          <div class="summary-row">
+            <span id="lblTaxAmount">ضريبة القيمة المضافة (USt.):</span>
+            <strong id="cartTax">0,00 €</strong>
+          </div>
+          <div class="summary-row total">
+            <span id="lblGrandTotal">الإجمالي النهائي (Brutto):</span>
+            <span id="cartBrutto">0,00 €</span>
+          </div>
+        </div>
+
+        <div class="action-stack">
+          <button class="btn btn-primary" style="justify-content:center;" onclick="openInvoiceModal()" id="btnPreviewInvoice">
+            معاينة الفاتورة وطباعتها / PDF
+          </button>
+          <button class="btn btn-accent" style="justify-content:center;" onclick="submitOrderByEmail()" id="btnSendEmail">
+            إرسال الطلب إلى reduraustria@gmail.com
+          </button>
+          <button class="btn btn-outline" style="justify-content:center;" onclick="submitOrderByWhatsApp()" id="btnSendWhatsapp">
+            إرسال الطلب عبر واتساب (+4369020016299)
+          </button>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- نافذة الفاتورة الرسمية للطباعة / PDF -->
+  <div id="invoiceModal" class="modal-backdrop">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="invModalTitle">فاتورة طلب جملة رسمية</h3>
+        <div style="display:flex; gap:8px;">
+          <button class="btn btn-primary btn-sm" onclick="window.print()" id="btnPrintPdf">طباعة / حفظ PDF</button>
+          <button class="btn btn-outline btn-sm" onclick="closeModal('invoiceModal')" id="btnCloseInv">إغلاق</button>
+        </div>
+      </div>
+      <div id="invoicePrintArea" class="invoice-sheet"></div>
+    </div>
+  </div>
+
+  <!-- نافذة الإدارة (تعديل الأسعار، إضافة صور) -->
+  <div id="adminModal" class="modal-backdrop">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="adminModalTitle">لوحة إدارة Rêdûr — الأسعار والصور</h3>
+        <button class="btn btn-outline btn-sm" onclick="closeModal('adminModal')">إغلاق</button>
+      </div>
+
+      <div id="adminPinGate">
+        <p style="margin-bottom:10px; font-size:0.9rem;" id="adminPinPrompt">أدخل رمز الإدارة للدخول:</p>
+        <div style="display:flex; gap:10px;">
+          <input id="adminPinInput" type="password" class="form-control" placeholder="PIN" style="max-width:180px;" />
+          <button class="btn btn-primary" onclick="unlockAdmin()">دخول</button>
+        </div>
+      </div>
+
+      <div id="adminPanelContent" style="display:none;">
+        <!-- ربط Google Sheets لمزامنة الأسعار والصور وحفظ الطلبات -->
+        <div style="background:#f0fdf4; border:1px solid #86efac; border-radius:12px; padding:14px; margin-bottom:18px;">
+          <h4 style="margin-bottom:6px; color:#14532d;">ربط Google Sheets (مزامنة الأسعار والصور والطلبات)</h4>
+          <p style="font-size:0.78rem; color:#166534; margin-bottom:8px;">
+            الصق رابط <strong>Google Apps Script Web App</strong> هنا ليتم تحديث الأسعار والصور لكل الزبائن وحفظ الطلبات تلقائياً في جدول Google Sheets.
+          </p>
+          <div style="display:flex; flex-wrap:wrap; gap:8px;">
+            <input id="sheetsUrlInput" type="text" class="form-control" placeholder="https://script.google.com/macros/s/.../exec" style="flex:1; min-width:240px;" />
+            <button class="btn btn-primary btn-sm" onclick="saveSheetsConfig()">حفظ ومزامنة الآن</button>
+          </div>
+        </div>
+
+        <!-- تعديل أسعار وإضافة صور المنتجات -->
+        <h4 style="margin-bottom:8px;">تعديل الأسعار وإضافة روابط صور المنتجات</h4>
+        <input id="adminSearchInput" type="text" class="form-control" placeholder="ابحث عن صنف لتعديل سعره أو إضافة رابط صورة..." oninput="renderAdminProducts()" style="margin-bottom:12px;" />
+        <div id="adminProductsList" style="max-height:360px; overflow-y:auto; border:1px solid var(--border); border-radius:10px; padding:10px;"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const INITIAL_PRODUCTS = [{"code": 1, "nameAr": "باذنجان مجفف (12 قطعة)", "nameDe": "Getrocknete Auberginen (12 Stk.)", "rawName": "باذنجان مجفف () PCS12)", "category": "مخللات ومعلبات", "pack": "12 Pcs", "unitPrice": 2.6, "casePrice": 31.2, "taxRate": 10, "image": ""}, {"code": 2, "nameAr": "باذنجان مشوي 650غ (12 قطعة)", "nameDe": "Gegrillte Auberginen 650g (12 Stk.)", "rawName": "باذنجان مشوي 650 () Pcs12)", "category": "مخللات ومعلبات", "pack": "12 Pcs × 650g", "unitPrice": 2.1, "casePrice": 25.2, "taxRate": 10, "image": ""}, {"code": 3, "nameAr": "بامية مجففة 150غ (12 قطعة)", "nameDe": "Getrocknete Okra 150g (12 Stk.)", "rawName": "بامیه مجفف ) (Pcs 12150g)", "category": "مخللات ومعلبات", "pack": "12 Pcs × 150g", "unitPrice": 4.2, "casePrice": 50.4, "taxRate": 10, "image": ""}, {"code": 4, "nameAr": "برغل أسمر خشن 900غ (12 قطعة)", "nameDe": "Brauner Bulgur grob 900g (12 Stk.)", "rawName": ")Pcs 12) 900g برغل اسمر خشن", "category": "حبوب وبرغل ومعكرونة", "pack": "12 Pcs × 900g", "unitPrice": 1.5, "casePrice": 18.0, "taxRate": 10, "image": ""}, {"code": 5, "nameAr": "برغل أسمر وسط 900غ (12 قطعة)", "nameDe": "Brauner Bulgur mittel 900g (12 Stk.)", "rawName": ")Pcs 12) 900g برغل اسمر وسط", "category": "حبوب وبرغل ومعكرونة", "pack": "12 Pcs × 900g", "unitPrice": 1.5, "casePrice": 18.0, "taxRate": 10, "image": ""}, {"code": 6, "nameAr": "برغل أسمر ناعم 900غ (12 قطعة)", "nameDe": "Brauner Bulgur fein 900g (12 Stk.)", "rawName": "برغل اسمر ناعم ) (Pcs 12900g)", "category": "حبوب وبرغل ومعكرونة", "pack": "12 Pcs × 900g", "unitPrice": 1.5, "casePrice": 18.0, "taxRate": 10, "image": ""}, {"code": 7, "nameAr": "برغل خشن 4 كغ", "nameDe": "Bulgur grob 4 kg", "rawName": "برغل خشن 4K", "category": "حبوب وبرغل ومعكرونة", "pack": "1 Pcs × 4 kg", "unitPrice": 6.3, "casePrice": 6.3, "taxRate": 10, "image": ""}, {"code": 8, "nameAr": "برغل خشن 900غ (12 قطعة)", "nameDe": "Bulgur grob 900g (12 Stk.)", "rawName": ")Pcs 12) 900g برغل خشن", "category": "حبوب وبرغل ومعكرونة", "pack": "12 Pcs × 900g", "unitPrice": 1.5, "casePrice": 18.0, "taxRate": 10, "image": ""}, {"code": 9, "nameAr": "برغل وسط 900غ (12 قطعة)", "nameDe": "Bulgur mittel 900g (12 Stk.)", "rawName": "(Pcs 12) 900g برغل وسط", "category": "حبوب وبرغل ومعكرونة", "pack": "12 Pcs × 900g", "unitPrice": 1.5, "casePrice": 18.0, "taxRate": 10, "image": ""}, {"code": 10, "nameAr": "برغل ناعم 900غ (12 قطعة)", "nameDe": "Bulgur fein 900g (12 Stk.)", "rawName": "12(900 برغل ناعم", "category": "حبوب وبرغل ومعكرونة", "pack": "12 Pcs × 900g", "unitPrice": 1.5, "casePrice": 18.0, "taxRate": 10, "image": ""}, {"code": 11, "nameAr": "برغل شعيرية خشن 900غ (12 قطعة)", "nameDe": "Nudel-Bulgur grob 900g (12 Stk.)", "rawName": "برغل شعيرية خشن ) (Pcs 12900g)", "category": "حبوب وبرغل ومعكرونة", "pack": "12 Pcs × 900g", "unitPrice": 1.5, "casePrice": 18.0, "taxRate": 10, "image": ""}, {"code": 12, "nameAr": "برغل شعيرية وسط 900غ (12 قطعة)", "nameDe": "Nudel-Bulgur mittel 900g (12 Stk.)", "rawName": "برغل شعيرية وسط )(Pcs 12 900g)", "category": "حبوب وبرغل ومعكرونة", "pack": "12 Pcs × 900g", "unitPrice": 1.5, "casePrice": 18.0, "taxRate": 10, "image": ""}, {"code": 13, "nameAr": "بزر شمس حامض 4 كغ", "nameDe": "Sonnenblumenkerne sauer 4 kg", "rawName": "بزر شمس حامض 4K", "category": "بذور ومقرمشات وحلويات", "pack": "4 kg", "unitPrice": 3.8, "casePrice": 15.2, "taxRate": 10, "image": ""}, {"code": 14, "nameAr": "بزر شمس مالح 4 كغ", "nameDe": "Sonnenblumenkerne gesalzen 4 kg", "rawName": "بزر شمس مالح 4K", "category": "بذور ومقرمشات وحلويات", "pack": "4 kg", "unitPrice": 3.8, "casePrice": 15.2, "taxRate": 10, "image": ""}, {"code": 15, "nameAr": "بزر جبس مصري أصفر 5 كغ", "nameDe": "Ägyptische Kerne gelb 5 kg", "rawName": "بزر جبس مصري اصفر 5K", "category": "بذور ومقرمشات وحلويات", "pack": "5 kg", "unitPrice": 5.0, "casePrice": 25.0, "taxRate": 10, "image": ""}, {"code": 16, "nameAr": "بزر جبس أسود 5 كغ", "nameDe": "Schwarze Kerne 5 kg", "rawName": "بزر جبس اسود 5K", "category": "بذور ومقرمشات وحلويات", "pack": "5 kg", "unitPrice": 6.0, "casePrice": 30.0, "taxRate": 10, "image": ""}, {"code": 17, "nameAr": "بزر قرع 5 كغ", "nameDe": "Kürbiskerne 5 kg", "rawName": "بزر قرع 5K", "category": "بذور ومقرمشات وحلويات", "pack": "5 kg", "unitPrice": 7.0, "casePrice": 35.0, "taxRate": 10, "image": ""}, {"code": 18, "nameAr": "بزر 250غ (36 قطعة)", "nameDe": "Kerne 250g (36 Stk.)", "rawName": "( 250 بر", "category": "بذور ومقرمشات وحلويات", "pack": "36 Pcs × 250g", "unitPrice": 1.6, "casePrice": 57.6, "taxRate": 10, "image": ""}, {"code": 19, "nameAr": "بزر كوسا 5 كغ", "nameDe": "Zucchinikerne 5 kg", "rawName": "بزركوسا 5K", "category": "بذور ومقرمشات وحلويات", "pack": "5 kg", "unitPrice": 5.5, "casePrice": 27.5, "taxRate": 10, "image": ""}, {"code": 20, "nameAr": "بزر كوسا باربيكيو 5 كغ", "nameDe": "Zucchinikerne BBQ 5 kg", "rawName": "بزر كوسا باربيكيو 5K", "category": "بذور ومقرمشات وحلويات", "pack": "5 kg", "unitPrice": 6.0, "casePrice": 30.0, "taxRate": 10, "image": ""}, {"code": 21, "nameAr": "بهارات برياني 5 كغ", "nameDe": "Biryani-Gewürz 5 kg", "rawName": "بهارات برياني 5K", "category": "بهارات وتوابل", "pack": "5 kg", "unitPrice": 12.5, "casePrice": 62.5, "taxRate": 10, "image": ""}, {"code": 22, "nameAr": "بهارات ثوم ناعم 200غ (15 قطعة)", "nameDe": "Knoblauchpulver 200g (15 Stk.)", "rawName": "بهارات ثوم ناعم 2008 () Pcs15)", "category": "بهارات وتوابل", "pack": "15 Pcs × 200g", "unitPrice": 2.5, "casePrice": 37.5, "taxRate": 10, "image": ""}, {"code": 23, "nameAr": "سبع بهارات 100غ (24 قطعة)", "nameDe": "7-Gewürze-Mischung 100g (24 Stk.)", "rawName": "بهارات سبع بهارات 100g", "category": "بهارات وتوابل", "pack": "24 Pcs × 100g", "unitPrice": 1.4, "casePrice": 33.6, "taxRate": 10, "image": ""}, {"code": 24, "nameAr": "سبع بهارات 5 كغ", "nameDe": "7-Gewürze-Mischung 5 kg", "rawName": "بهارات سبع بهارات 5K", "category": "بهارات وتوابل", "pack": "5 kg", "unitPrice": 12.5, "casePrice": 62.5, "taxRate": 10, "image": ""}, {"code": 25, "nameAr": "فلفل أبيض ناعم 100غ (24 قطعة)", "nameDe": "Weißer Pfeffer gemahlen 100g (24 Stk.)", "rawName": "بهارات فلفل ابيض ناعم ) (Pcs 24100g", "category": "بهارات وتوابل", "pack": "24 Pcs × 100g", "unitPrice": 1.4, "casePrice": 33.6, "taxRate": 10, "image": ""}, {"code": 26, "nameAr": "فلفل أبيض ناعم 5 كغ", "nameDe": "Weißer Pfeffer gemahlen 5 kg", "rawName": "بهارات فلفل ابيض ناعم 5K", "category": "بهارات وتوابل", "pack": "5 kg", "unitPrice": 14.5, "casePrice": 72.5, "taxRate": 10, "image": ""}, {"code": 27, "nameAr": "فلفل أسود حب 5 كغ", "nameDe": "Schwarzer Pfeffer ganz 5 kg", "rawName": "بهارات فلفل اسود حب 5K", "category": "بهارات وتوابل", "pack": "5 kg", "unitPrice": 12.5, "casePrice": 62.5, "taxRate": 10, "image": ""}, {"code": 28, "nameAr": "فلفل أسود ناعم 100غ (24 قطعة)", "nameDe": "Schwarzer Pfeffer gemahlen 100g (24 Stk.)", "rawName": "بهارات فلفل اسود ناعم ) (Pcs 24100g", "category": "بهارات وتوابل", "pack": "24 Pcs × 100g", "unitPrice": 1.4, "casePrice": 33.6, "taxRate": 10, "image": ""}, {"code": 29, "nameAr": "فلفل أسود ناعم 5 كغ", "nameDe": "Schwarzer Pfeffer gemahlen 5 kg", "rawName": "بهارات فلفل اسود ناعم 5K", "category": "بهارات وتوابل", "pack": "5 kg", "unitPrice": 12.5, "casePrice": 62.5, "taxRate": 10, "image": ""}, {"code": 30, "nameAr": "فليفلة حمراء حارة 300غ (11 قطعة)", "nameDe": "Rotes Chilipulver scharf 300g (11 Stk.)", "rawName": "بهارات فليفلة حمرا حار 300 () Pcs11)", "category": "بهارات وتوابل", "pack": "11 Pcs × 300g", "unitPrice": 3.0, "casePrice": 33.0, "taxRate": 10, "image": ""}, {"code": 31, "nameAr": "فليفلة حمراء حلوة 250غ (12 قطعة)", "nameDe": "Paprikapulver süß 250g (12 Stk.)", "rawName": "بهارات فليفلة حمرا حلو 250 () Pcs12)", "category": "بهارات وتوابل", "pack": "12 Pcs × 250g", "unitPrice": 3.0, "casePrice": 36.0, "taxRate": 10, "image": ""}, {"code": 32, "nameAr": "قرفة عيدان 4 كغ", "nameDe": "Zimtstangen 4 kg", "rawName": "بهارات قرفة عيدان 4K", "category": "بهارات وتوابل", "pack": "4 kg", "unitPrice": 8.0, "casePrice": 32.0, "taxRate": 10, "image": ""}, {"code": 33, "nameAr": "قرفة سيجار 200غ (24 قطعة)", "nameDe": "Zimtröllchen (Zigarren) 200g (24 Stk.)", "rawName": "Pcs24) 200g بهارات قرفة سيکار", "category": "بهارات وتوابل", "pack": "24 Pcs × 200g", "unitPrice": 3.0, "casePrice": 72.0, "taxRate": 10, "image": ""}, {"code": 34, "nameAr": "قرفة شرحات 200غ (24 قطعة)", "nameDe": "Zimtscheiben 200g (24 Stk.)", "rawName": "بهارات قرفة شرحات 2008 ()Pcs24", "category": "بهارات وتوابل", "pack": "24 Pcs × 200g", "unitPrice": 2.2, "casePrice": 52.8, "taxRate": 10, "image": ""}, {"code": 35, "nameAr": "بهارات كبسة 5 كغ", "nameDe": "Kabsa-Gewürz 5 kg", "rawName": "بهارات كبسة 5K", "category": "بهارات وتوابل", "pack": "5 kg", "unitPrice": 12.5, "casePrice": 62.5, "taxRate": 10, "image": ""}, {"code": 36, "nameAr": "كزبرة حب 250غ (20 قطعة)", "nameDe": "Koriandersamen 250g (20 Stk.)", "rawName": ") (Pcs 20) بهارات كزبرة حب 250g", "category": "بهارات وتوابل", "pack": "20 Pcs × 250g", "unitPrice": 2.0, "casePrice": 40.0, "taxRate": 10, "image": ""}, {"code": 37, "nameAr": "كزبرة حب 4 كغ", "nameDe": "Koriandersamen 4 kg", "rawName": "بهارات كزبرة حب 4K", "category": "بهارات وتوابل", "pack": "4 kg", "unitPrice": 8.0, "casePrice": 32.0, "taxRate": 10, "image": ""}, {"code": 38, "nameAr": "كزبرة ناعم 300غ (24 قطعة)", "nameDe": "Koriander gemahlen 300g (24 Stk.)", "rawName": "بهارات كزبرة ناعم 300g ) (Pcs 24)", "category": "بهارات وتوابل", "pack": "24 Pcs × 300g", "unitPrice": 2.0, "casePrice": 48.0, "taxRate": 10, "image": ""}, {"code": 39, "nameAr": "كزبرة ناعم 3 كغ", "nameDe": "Koriander gemahlen 3 kg", "rawName": "بهارات كزبرة ناعم 3K", "category": "بهارات وتوابل", "pack": "3 kg", "unitPrice": 6.0, "casePrice": 18.0, "taxRate": 10, "image": ""}, {"code": 40, "nameAr": "كزبرة ناعم 5 كغ", "nameDe": "Koriander gemahlen 5 kg", "rawName": "بهارات كزبرة ناعم 5K", "category": "بهارات وتوابل", "pack": "5 kg", "unitPrice": 6.0, "casePrice": 30.0, "taxRate": 10, "image": ""}, {"code": 41, "nameAr": "كمون حب 4 كغ", "nameDe": "Kreuzkümmel ganz 4 kg", "rawName": "بهارات كمون حب 4K", "category": "بهارات وتوابل", "pack": "4 kg", "unitPrice": 10.0, "casePrice": 40.0, "taxRate": 10, "image": ""}, {"code": 42, "nameAr": "كمون ناعم 5 كغ", "nameDe": "Kreuzkümmel gemahlen 5 kg", "rawName": "بهارات كمون ناعم 5K", "category": "بهارات وتوابل", "pack": "5 kg", "unitPrice": 10.0, "casePrice": 50.0, "taxRate": 10, "image": ""}, {"code": 43, "nameAr": "بهارات ماجي أصفر 200غ (20 قطعة)", "nameDe": "Gelbe Würzmischung (Maggi-Art) 200g (20 Stk.)", "rawName": "بهارات ماجي اصفر 2008 () Pcs20", "category": "بهارات وتوابل", "pack": "20 Pcs × 200g", "unitPrice": 2.4, "casePrice": 48.0, "taxRate": 10, "image": ""}, {"code": 44, "nameAr": "بهارات مندي 5 كغ", "nameDe": "Mandi-Gewürz 5 kg", "rawName": "بهارات مندي 5K", "category": "بهارات وتوابل", "pack": "5 kg", "unitPrice": 12.5, "casePrice": 62.5, "taxRate": 10, "image": ""}, {"code": 45, "nameAr": "نعناع مجفف 125غ (30 قطعة)", "nameDe": "Getrocknete Minze 125g (30 Stk.)", "rawName": "بهارات نعناع 1258 () 30", "category": "بهارات وتوابل", "pack": "30 Pcs × 125g", "unitPrice": 1.5, "casePrice": 45.0, "taxRate": 10, "image": ""}, {"code": 46, "nameAr": "نعناع علب 100غ (24 قطعة)", "nameDe": "Minze in Dosen 100g (24 Stk.)", "rawName": "بهارات نعناع علب ) (Pcs 24100g)", "category": "بهارات وتوابل", "pack": "24 Pcs × 100g", "unitPrice": 2.0, "casePrice": 48.0, "taxRate": 10, "image": ""}, {"code": 47, "nameAr": "نعناع مجفف 2 كغ", "nameDe": "Getrocknete Minze 2 kg", "rawName": "بهارات نعناع 2K", "category": "بهارات وتوابل", "pack": "2 kg", "unitPrice": 9.0, "casePrice": 18.0, "taxRate": 10, "image": ""}, {"code": 48, "nameAr": "هيل ناعم (50 قطعة)", "nameDe": "Kardamom gemahlen (50 Stk.)", "rawName": "5050 بهارات هیل ناعم", "category": "بهارات وتوابل", "pack": "50 Pcs", "unitPrice": 2.5, "casePrice": 125.0, "taxRate": 10, "image": ""}, {"code": 49, "nameAr": "تونة سمك حار + زيت + ماء (48 قطعة)", "nameDe": "Thunfisch scharf in Öl & Wasser (48 Stk.)", "rawName": "تون سمك حار + زيت + ماء () PCS48)", "category": "مخللات ومعلبات", "pack": "48 Pcs", "unitPrice": 1.2, "casePrice": 57.6, "taxRate": 10, "image": ""}, {"code": 50, "nameAr": "صنف معلب 900غ (15 قطعة)", "nameDe": "Konserve 900g (15 Stk.)", "rawName": "(Pcs 15) 900g", "category": "مخللات ومعلبات", "pack": "15 Pcs × 900g", "unitPrice": 1.7, "casePrice": 25.5, "taxRate": 10, "image": ""}, {"code": 51, "nameAr": "حلاوة بالفستق الحلبي 350غ (12 قطعة)", "nameDe": "Halva mit Pistazien 350g (12 Stk.)", "rawName": "حلاوة بالفستق الحلبي ) (PCS 12350g)", "category": "بذور ومقرمشات وحلويات", "pack": "12 Pcs × 350g", "unitPrice": 2.9, "casePrice": 34.8, "taxRate": 10, "image": ""}, {"code": 52, "nameAr": "حلاوة بالفستق الحلبي 500غ (12 قطعة)", "nameDe": "Halva mit Pistazien 500g (12 Stk.)", "rawName": "حلاوة بالفستق الحلبي ) (Pcs 12500g)", "category": "بذور ومقرمشات وحلويات", "pack": "12 Pcs × 500g", "unitPrice": 3.3, "casePrice": 39.6, "taxRate": 10, "image": ""}, {"code": 53, "nameAr": "حلاوة بالفستق الحلبي 900غ (8 قطع)", "nameDe": "Halva mit Pistazien 900g (8 Stk.)", "rawName": "900 حلاوة بالفستق الحلب", "category": "بذور ومقرمشات وحلويات", "pack": "8 Pcs × 900g", "unitPrice": 5.3, "casePrice": 42.4, "taxRate": 10, "image": ""}, {"code": 54, "nameAr": "حمص 8mm (15 قطعة)", "nameDe": "Kichererbsen 8mm (15 Stk.)", "rawName": "(Pcs 15) 8mm حمص", "category": "بقوليات وحبوب", "pack": "15 Pcs (8mm)", "unitPrice": 1.9, "casePrice": 28.5, "taxRate": 10, "image": ""}, {"code": 55, "nameAr": "حمص 9mm (15 قطعة)", "nameDe": "Kichererbsen 9mm (15 Stk.)", "rawName": "(Pcs 15) 9mm حمص", "category": "بقوليات وحبوب", "pack": "15 Pcs (9mm)", "unitPrice": 2.1, "casePrice": 31.5, "taxRate": 10, "image": ""}, {"code": 56, "nameAr": "حمص 12mm (15 قطعة)", "nameDe": "Kichererbsen 12mm (15 Stk.)", "rawName": "(Pcs 15) 12mm حمص", "category": "بقوليات وحبوب", "pack": "15 Pcs (12mm)", "unitPrice": 2.7, "casePrice": 40.5, "taxRate": 10, "image": ""}, {"code": 57, "nameAr": "حمص بالطحينة 400غ (24 قطعة)", "nameDe": "Hummus mit Tahina 400g (24 Stk.)", "rawName": "حمص بلطحينة ) (PCS 24400g)", "category": "مخللات ومعلبات", "pack": "24 Pcs × 400g", "unitPrice": 1.0, "casePrice": 24.0, "taxRate": 10, "image": ""}, {"code": 58, "nameAr": "حمص بالطحينة حار 400غ (24 قطعة)", "nameDe": "Hummus scharf mit Tahina 400g (24 Stk.)", "rawName": "حمص بلطحينة حار ) ( 24400g)", "category": "مخللات ومعلبات", "pack": "24 Pcs × 400g", "unitPrice": 1.0, "casePrice": 24.0, "taxRate": 10, "image": ""}, {"code": 59, "nameAr": "حمص 400غ (24 قطعة)", "nameDe": "Kichererbsen 400g (24 Stk.)", "rawName": "400 حمص", "category": "بقوليات وحبوب", "pack": "24 Pcs × 400g", "unitPrice": 0.7, "casePrice": 16.8, "taxRate": 10, "image": ""}, {"code": 60, "nameAr": "حمص حب 800غ (12 قطعة)", "nameDe": "Kichererbsen ganz 800g (12 Stk.)", "rawName": "P12( 800 حمص حب", "category": "بقوليات وحبوب", "pack": "12 Pcs × 800g", "unitPrice": 1.2, "casePrice": 14.4, "taxRate": 10, "image": ""}, {"code": 61, "nameAr": "حنطة مقشور أحمر (12 قطعة)", "nameDe": "Weizen geschält rot (12 Stk.)", "rawName": "حنطة مقشور احمر () PCS12)", "category": "بقوليات وحبوب", "pack": "12 Pcs", "unitPrice": 1.5, "casePrice": 18.0, "taxRate": 10, "image": ""}, {"code": 62, "nameAr": "خل أبيض 750مل (12 قطعة)", "nameDe": "Weißer Essig 750ml (12 Stk.)", "rawName": ")Pcs 12) 750mm خل أبيض", "category": "زيوت وخل وطراشي", "pack": "12 Pcs × 750ml", "unitPrice": 1.2, "casePrice": 14.4, "taxRate": 10, "image": ""}, {"code": 63, "nameAr": "دبس بندورة 650غ (12 قطعة)", "nameDe": "Tomatenmark 650g (12 Stk.)", "rawName": ")Pcs 12) 650g دس بندوره", "category": "مخللات ومعلبات", "pack": "12 Pcs × 650g", "unitPrice": 2.8, "casePrice": 33.6, "taxRate": 10, "image": ""}, {"code": 64, "nameAr": "دبس بندورة 1400غ (12 قطعة)", "nameDe": "Tomatenmark 1400g (12 Stk.)", "rawName": ")Pcs 12) 1400g دس بندوره", "category": "مخللات ومعلبات", "pack": "12 Pcs × 1400g", "unitPrice": 3.9, "casePrice": 46.8, "taxRate": 10, "image": ""}, {"code": 65, "nameAr": "دبس بندورة بيتوتي 5 كغ", "nameDe": "Tomatenmark Bitoti 5 kg", "rawName": "دبس بندوره بيتوتي 5K", "category": "مخللات ومعلبات", "pack": "5 kg", "unitPrice": 3.8, "casePrice": 19.0, "taxRate": 10, "image": ""}, {"code": 66, "nameAr": "دبس فليفلة حار 5 كغ (5 قطع)", "nameDe": "Paprikamark scharf 5 kg (5 Stk.)", "rawName": "دبس فليفلة حار 5 () Pcs1)", "category": "مخللات ومعلبات", "pack": "5 Pcs × 5 kg", "unitPrice": 6.0, "casePrice": 30.0, "taxRate": 10, "image": ""}, {"code": 67, "nameAr": "دبس فليفلة حار + حلو 600غ (12 قطعة)", "nameDe": "Paprikamark scharf/süß 600g (12 Stk.)", "rawName": "دبس فليفلة حار + حلو ) (Pcs 12600g)", "category": "مخللات ومعلبات", "pack": "12 Pcs × 600g", "unitPrice": 3.9, "casePrice": 46.8, "taxRate": 10, "image": ""}, {"code": 68, "nameAr": "دبس فليفلة حار حلو 1 كغ (12 قطعة)", "nameDe": "Paprikamark scharf/süß 1 kg (12 Stk.)", "rawName": "دبس فليفلة حار حلو 1 () Pcs12)", "category": "مخللات ومعلبات", "pack": "12 Pcs × 1 kg", "unitPrice": 5.7, "casePrice": 68.4, "taxRate": 10, "image": ""}, {"code": 69, "nameAr": "دبس فليفلة حار + حلو 600غ (6 قطع)", "nameDe": "Paprikamark scharf/süß 600g (6 Stk.)", "rawName": "دبس فليفلة حار + حلو ) (Pcs 61600g)", "category": "مخللات ومعلبات", "pack": "6 Pcs × 600g", "unitPrice": 9.5, "casePrice": 57.0, "taxRate": 10, "image": ""}, {"code": 70, "nameAr": "دبس فليفلة حلو 5 كغ (5 قطع)", "nameDe": "Paprikamark süß 5 kg (5 Stk.)", "rawName": "دبس فليفلة حلو 5 ( 1)", "category": "مخللات ومعلبات", "pack": "5 Pcs × 5 kg", "unitPrice": 6.0, "casePrice": 30.0, "taxRate": 10, "image": ""}, {"code": 71, "nameAr": "ذرة بوشار (12 قطعة)", "nameDe": "Popcorn-Mais (12 Stk.)", "rawName": "ذره بوشار () PCS12)", "category": "بذور ومقرمشات وحلويات", "pack": "12 Pcs", "unitPrice": 1.6, "casePrice": 19.2, "taxRate": 10, "image": ""}, {"code": 72, "nameAr": "ذرة محمصة 5 كغ", "nameDe": "Gerösteter Mais 5 kg", "rawName": "ذره محمصة 5K", "category": "بذور ومقرمشات وحلويات", "pack": "5 kg", "unitPrice": 4.5, "casePrice": 22.5, "taxRate": 10, "image": ""}, {"code": 73, "nameAr": "رز ريدور بسمتي طويل 900غ (20 قطعة)", "nameDe": "Rêdûr Basmati-Reis lang 900g (20 Stk.)", "rawName": "رز ريدور بسمتي طويل ) Pcs20900g)", "category": "حبوب وبرغل ومعكرونة", "pack": "20 Pcs × 900g", "unitPrice": 2.0, "casePrice": 40.0, "taxRate": 10, "image": ""}, {"code": 74, "nameAr": "رز ريدور بسمتي طويل 4.5 كغ (4 قطع)", "nameDe": "Rêdûr Basmati-Reis lang 4,5 kg (4 Stk.)", "rawName": "رز ريدور بسمتي طويل ) PCS44,5K)", "category": "حبوب وبرغل ومعكرونة", "pack": "4 Pcs × 4,5 kg", "unitPrice": 8.5, "casePrice": 34.0, "taxRate": 10, "image": ""}, {"code": 75, "nameAr": "رز ريدور مصري قصير 900غ (20 قطعة)", "nameDe": "Rêdûr Rundkornreis 900g (20 Stk.)", "rawName": "رز ريدور مصري قصير 900 ()Pcs20", "category": "حبوب وبرغل ومعكرونة", "pack": "20 Pcs × 900g", "unitPrice": 1, "casePrice": 24.0, "taxRate": 10, "image": ""}, {"code": 76, "nameAr": "رز ريدور مصري قصير 4.5 كغ (4 قطع)", "nameDe": "Rêdûr Rundkornreis 4,5 kg (4 Stk.)", "rawName": "رز ريدور مصري قصير 4,5 ()Pcs4", "category": "حبوب وبرغل ومعكرونة", "pack": "4 Pcs × 4,5 kg", "unitPrice": 5, "casePrice": 20, "taxRate": 10, "image": ""}, {"code": 77, "nameAr": "زعتر أخضر ريدور 400غ (18 قطعة)", "nameDe": "Rêdûr Za'atar grün 400g (18 Stk.)", "rawName": "زعتر اخضر ريدور ) (Pcs 18400g)", "category": "بهارات وتوابل", "pack": "18 Pcs × 400g", "unitPrice": 2.9, "casePrice": 52.2, "taxRate": 10, "image": ""}, {"code": 78, "nameAr": "زيت زيتون 1 لتر (10 قطع)", "nameDe": "Olivenöl 1L (10 Stk.)", "rawName": "زيت زيتون 1 () 10)", "category": "زيوت وخل وطراشي", "pack": "10 Pcs × 1L", "unitPrice": 9.5, "casePrice": 95.0, "taxRate": 10, "image": ""}, {"code": 79, "nameAr": "زيت زيتون (6 قطع)", "nameDe": "Olivenöl (6 Stk.)", "rawName": "زيت زيتون PCs62 )", "category": "زيوت وخل وطراشي", "pack": "6 Pcs", "unitPrice": 19.0, "casePrice": 114.0, "taxRate": 10, "image": ""}, {"code": 80, "nameAr": "زيت زيتون 4 لتر (4 قطع)", "nameDe": "Olivenöl 4L (4 Stk.)", "rawName": "زيت زيتون 4 ( 4)", "category": "زيوت وخل وطراشي", "pack": "4 Pcs × 4L", "unitPrice": 36.0, "casePrice": 144.0, "taxRate": 10, "image": ""}, {"code": 81, "nameAr": "زيت بلاند - زيت زيتون ونباتي مخلوط 1 لتر (15 قطعة)", "nameDe": "Blend-Öl (Oliven- & Pflanzenöl) 1L (15 Stk.)", "rawName": "زيت بلاند - زيت زيتون زيت نباتي مخلوط 1 () PCS15)", "category": "زيوت وخل وطراشي", "pack": "15 Pcs × 1L", "unitPrice": 3.5, "casePrice": 52.5, "taxRate": 10, "image": ""}, {"code": 82, "nameAr": "زيت بلاند - زيت زيتون ونباتي مخلوط (3 قطع)", "nameDe": "Blend-Öl (Oliven- & Pflanzenöl) (3 Stk.)", "rawName": "زیت بلاند - زيت زيتون زيت نباتي مخلوط ( 3)", "category": "زيوت وخل وطراشي", "pack": "3 Pcs", "unitPrice": 18.0, "casePrice": 54.0, "taxRate": 10, "image": ""}, {"code": 83, "nameAr": "زيت بومس زيت زيتون للطهي والقلي (3 قطع)", "nameDe": "Pomace-Olivenöl zum Kochen & Braten (3 Stk.)", "rawName": "زيت بومس زيت زيتون للطهي والقلي PCS35", "category": "زيوت وخل وطراشي", "pack": "3 Pcs", "unitPrice": 28.0, "casePrice": 84.0, "taxRate": 10, "image": ""}, {"code": 84, "nameAr": "زيتون مكلس 1 كغ (12 قطعة)", "nameDe": "Kalkoliven 1 kg (12 Stk.)", "rawName": "زیتون مكلس 1 () Pcs12)", "category": "زيوت وخل وطراشي", "pack": "12 Pcs × 1 kg", "unitPrice": 5.0, "casePrice": 60.0, "taxRate": 10, "image": ""}, {"code": 85, "nameAr": "زيتون مكلس 10 كغ", "nameDe": "Kalkoliven 10 kg", "rawName": "زيتون مكلس 10K", "category": "زيوت وخل وطراشي", "pack": "10 kg", "unitPrice": 50.0, "casePrice": 50.0, "taxRate": 10, "image": ""}, {"code": 86, "nameAr": "زيتون مشوي 600غ (12 قطعة)", "nameDe": "Gegrillte Oliven 600g (12 Stk.)", "rawName": "600 زيتون مشوي", "category": "زيوت وخل وطراشي", "pack": "12 Pcs × 600g", "unitPrice": 4.5, "casePrice": 54.0, "taxRate": 10, "image": ""}, {"code": 87, "nameAr": "زيتون عفريني 1 كغ (12 قطعة)", "nameDe": "Afrin-Oliven 1 kg (12 Stk.)", "rawName": "زيتون عفريني 1 () 12)", "category": "زيوت وخل وطراشي", "pack": "12 Pcs × 1 kg", "unitPrice": 4.5, "casePrice": 54.0, "taxRate": 10, "image": ""}, {"code": 88, "nameAr": "زيتون عفريني 2800غ (4 قطع)", "nameDe": "Afrin-Oliven 2800g (4 Stk.)", "rawName": "زيتون عفريني 2800 () Pcs4", "category": "زيوت وخل وطراشي", "pack": "4 Pcs × 2800g", "unitPrice": 10.0, "casePrice": 40.0, "taxRate": 10, "image": ""}, {"code": 89, "nameAr": "زيتون عفريني 10 كغ", "nameDe": "Afrin-Oliven 10 kg", "rawName": "زيتون عفريني 10K", "category": "زيوت وخل وطراشي", "pack": "10 kg", "unitPrice": 4.5, "casePrice": 45.0, "taxRate": 10, "image": ""}, {"code": 90, "nameAr": "زيتون سلطة 1 كغ (12 قطعة)", "nameDe": "Salatoliven 1 kg (12 Stk.)", "rawName": "زيتون سلطة 1 () Pcs12", "category": "زيوت وخل وطراشي", "pack": "12 Pcs × 1 kg", "unitPrice": 4.0, "casePrice": 48.0, "taxRate": 10, "image": ""}, {"code": 91, "nameAr": "زيتون سلقيني 10 كغ", "nameDe": "Selektion-Oliven 10 kg", "rawName": "زيتون سلقيني 10K", "category": "زيوت وخل وطراشي", "pack": "10 kg", "unitPrice": 5.2, "casePrice": 52.0, "taxRate": 10, "image": ""}, {"code": 92, "nameAr": "زيتون كلاماتا أسود 10 كغ", "nameDe": "Kalamata-Oliven schwarz 10 kg", "rawName": "زيتون كلاماتا اسود 10K", "category": "زيوت وخل وطراشي", "pack": "10 kg", "unitPrice": 5.0, "casePrice": 50.0, "taxRate": 10, "image": ""}, {"code": 93, "nameAr": "زيتون محشي زعتر 1 كغ (12 قطعة)", "nameDe": "Oliven gefüllt mit Za'atar 1 kg (12 Stk.)", "rawName": "زيتون محشى زعتر 1 () Pcs12", "category": "زيوت وخل وطراشي", "pack": "12 Pcs × 1 kg", "unitPrice": 3.5, "casePrice": 42.0, "taxRate": 10, "image": ""}, {"code": 94, "nameAr": "زيتون محشي ثوم 10 كغ", "nameDe": "Oliven gefüllt mit Knoblauch 10 kg", "rawName": "زيتون محشي ثوم 10K", "category": "زيوت وخل وطراشي", "pack": "10 kg", "unitPrice": 6.0, "casePrice": 60.0, "taxRate": 10, "image": ""}, {"code": 95, "nameAr": "زيتون محشي جزر 1 كغ (12 قطعة)", "nameDe": "Oliven gefüllt mit Karotten 1 kg (12 Stk.)", "rawName": "زيتون محشى جزر 1 () Pcs12", "category": "زيوت وخل وطراشي", "pack": "12 Pcs × 1 kg", "unitPrice": 3.5, "casePrice": 42.0, "taxRate": 10, "image": ""}, {"code": 96, "nameAr": "زيتون محشي جزر 10 كغ", "nameDe": "Oliven gefüllt mit Karotten 10 kg", "rawName": "زيتون محشي جزر 10K", "category": "زيوت وخل وطراشي", "pack": "10 kg", "unitPrice": 6.0, "casePrice": 60.0, "taxRate": 10, "image": ""}, {"code": 97, "nameAr": "زيتون محشي زعتر 10 كغ", "nameDe": "Oliven gefüllt mit Za'atar 10 kg", "rawName": "زيتون محشي زعتر 10K", "category": "زيوت وخل وطراشي", "pack": "10 kg", "unitPrice": 6.0, "casePrice": 60.0, "taxRate": 10, "image": ""}, {"code": 98, "nameAr": "زيتون محشي ليمون 10 كغ", "nameDe": "Oliven gefüllt mit Zitrone 10 kg", "rawName": "زيتون محشي ليمون 10K", "category": "زيوت وخل وطراشي", "pack": "10 kg", "unitPrice": 6.0, "casePrice": 60.0, "taxRate": 10, "image": ""}, {"code": 99, "nameAr": "زيتون محشي ليمون 1 كغ (12 قطعة)", "nameDe": "Oliven gefüllt mit Zitrone 1 kg (12 Stk.)", "rawName": "زيتون محشي ليمون ) (PCS 121K)", "category": "زيوت وخل وطراشي", "pack": "12 Pcs × 1 kg", "unitPrice": 3.5, "casePrice": 42.0, "taxRate": 10, "image": ""}, {"code": 100, "nameAr": "سميد ناعم 800غ (18 قطعة)", "nameDe": "Grieß fein 800g (18 Stk.)", "rawName": "سميد ناعم ) (PCS 18800g)", "category": "حبوب وبرغل ومعكرونة", "pack": "18 Pcs × 800g", "unitPrice": 1.45, "casePrice": 26.0, "taxRate": 10, "image": ""}, {"code": 101, "nameAr": "سميد وسط 800غ (18 قطعة)", "nameDe": "Grieß mittel 800g (18 Stk.)", "rawName": ")Pcs 18) 800g سميد وسط", "category": "حبوب وبرغل ومعكرونة", "pack": "18 Pcs × 800g", "unitPrice": 1.45, "casePrice": 26.0, "taxRate": 10, "image": ""}, {"code": 102, "nameAr": "سميد فرخة 800غ (18 قطعة)", "nameDe": "Grieß (Farikha) 800g (18 Stk.)", "rawName": ")Pcs 18) 800g سميد فرخة", "category": "حبوب وبرغل ومعكرونة", "pack": "18 Pcs × 800g", "unitPrice": 1.45, "casePrice": 26.0, "taxRate": 10, "image": ""}, {"code": 103, "nameAr": "سميد خشن 800غ (18 قطعة)", "nameDe": "Grieß grob 800g (18 Stk.)", "rawName": ")Pcs 18) 800g مید خشن", "category": "حبوب وبرغل ومعكرونة", "pack": "18 Pcs × 800g", "unitPrice": 1.45, "casePrice": 26.0, "taxRate": 10, "image": ""}, {"code": 104, "nameAr": "شعيرية 400غ (24 قطعة)", "nameDe": " Fadennudeln (Scha'iriya) 400g (24 Stk.)", "rawName": "24( 400 شعيرية", "category": "حبوب وبرغل ومعكرونة", "pack": "24 Pcs × 400g", "unitPrice": 0.7, "casePrice": 16.8, "taxRate": 10, "image": ""}, {"code": 105, "nameAr": "شعيرية (12 قطعة)", "nameDe": "Fadennudeln (Scha'iriya) (12 Stk.)", "rawName": "12( شعيري", "category": "حبوب وبرغل ومعكرونة", "pack": "12 Pcs", "unitPrice": 1.55, "casePrice": 18.6, "taxRate": 10, "image": ""}, {"code": 106, "nameAr": "شيبس ديربي سوري 6×1 (18 قطعة)", "nameDe": "Syrische Derby-Chips 6×1 (18 Stk.)", "rawName": "شيبس ديربي سوري ) Pcs186X1)", "category": "بذور ومقرمشات وحلويات", "pack": "18 Pcs (6×1)", "unitPrice": 2.83333, "casePrice": 17.0, "taxRate": 10, "image": ""}, {"code": 107, "nameAr": "شيبس صيني حار حلو 400غ (10 قطع)", "nameDe": "Chinesische Chips süß-scharf 400g (10 Stk.)", "rawName": "شيبس صيني حار حلو 400 () Pcs10)", "category": "بذور ومقرمشات وحلويات", "pack": "10 Pcs × 400g", "unitPrice": 2, "casePrice": 20, "taxRate": 10, "image": ""}, {"code": 108, "nameAr": "شاي زهورات 200غ (12 قطعة)", "nameDe": "Kräutertee (Zhourat) 200g (12 Stk.)", "rawName": "شاي زهورات 2008 () Pcs12)", "category": "عصائر ومشروبات", "pack": "12 Pcs × 200g", "unitPrice": 3.0, "casePrice": 36.0, "taxRate": 10, "image": ""}, {"code": 109, "nameAr": "طحينية 400غ (12 قطعة)", "nameDe": "Tahina 400g (12 Stk.)", "rawName": "P12400 طحينية", "category": "زيوت وخل وطراشي", "pack": "12 Pcs × 400g", "unitPrice": 2.4, "casePrice": 28.8, "taxRate": 10, "image": ""}, {"code": 110, "nameAr": "طحينية 750غ (12 قطعة)", "nameDe": "Tahina 750g (12 Stk.)", "rawName": "750 طحينية", "category": "زيوت وخل وطراشي", "pack": "12 Pcs × 750g", "unitPrice": 4.2, "casePrice": 50.4, "taxRate": 10, "image": ""}, {"code": 111, "nameAr": "طحينية 1800غ (6 قطع)", "nameDe": "Tahina 1800g (6 Stk.)", "rawName": "1800 طحينية", "category": "زيوت وخل وطراشي", "pack": "6 Pcs × 1800g", "unitPrice": 9.0, "casePrice": 54.0, "taxRate": 10, "image": ""}, {"code": 112, "nameAr": "عدس أخضر (15 قطعة)", "nameDe": "Grüne Linsen (15 Stk.)", "rawName": "عدس اخضر () 15)", "category": "بقوليات وحبوب", "pack": "15 Pcs", "unitPrice": 2.1, "casePrice": 31.5, "taxRate": 10, "image": ""}, {"code": 113, "nameAr": "عدس مجروش (12 قطعة)", "nameDe": "Rote Linsen geschält (12 Stk.)", "rawName": "عدس مجروش () PCS12)", "category": "بقوليات وحبوب", "pack": "12 Pcs", "unitPrice": 1.5, "casePrice": 18.0, "taxRate": 10, "image": ""}, {"code": 114, "nameAr": "عصير تمر هندي مركز 1 لتر (12 قطعة)", "nameDe": "Tamarindensaft Konzentrat 1L (12 Stk.)", "rawName": "عصير تمر هندي مركز 1 () 12", "category": "عصائر ومشروبات", "pack": "12 Pcs × 1L", "unitPrice": 3.2, "casePrice": 38.4, "taxRate": 10, "image": ""}, {"code": 115, "nameAr": "عصير فروتا آيس تي + سكر (24 قنينة)", "nameDe": "Fruta Saft Eistee + Zucker (24 Fl.)", "rawName": "عصير فروتا ایس تي سكر +24 قنينة", "category": "عصائر ومشروبات", "pack": "24 Flaschen", "unitPrice": 3.2, "casePrice": 38.4, "taxRate": 10, "image": ""}, {"code": 116, "nameAr": "عصير فروتا باش + سكر (24 قنينة)", "nameDe": "Fruta Saft Passion + Zucker (24 Fl.)", "rawName": "عصير فروتا باش سكر + 24 قنينة", "category": "عصائر ومشروبات", "pack": "24 Flaschen", "unitPrice": 3.2, "casePrice": 38.4, "taxRate": 10, "image": ""}, {"code": 117, "nameAr": "عصير فروتا فريز + سكر (24 قنينة)", "nameDe": "Fruta Saft Erdbeere + Zucker (24 Fl.)", "rawName": "عصير فروتا فریز سكر + 24 قنينة", "category": "عصائر ومشروبات", "pack": "24 Flaschen", "unitPrice": 3.2, "casePrice": 38.4, "taxRate": 10, "image": ""}, {"code": 118, "nameAr": "عصير فروتا أناناس + سكر (24 قنينة)", "nameDe": "Fruta Saft Ananas + Zucker (24 Fl.)", "rawName": "عصير فروتا انانانس سكر + 24 قنينة", "category": "عصائر ومشروبات", "pack": "24 Flaschen", "unitPrice": 3.2, "casePrice": 38.4, "taxRate": 10, "image": ""}, {"code": 119, "nameAr": "عصير فروتا رمان + سكر (24 قنينة)", "nameDe": "Fruta Saft Granatapfel + Zucker (24 Fl.)", "rawName": "عصير فروتا رمان سكر + 24 قنينة", "category": "عصائر ومشروبات", "pack": "24 Flaschen", "unitPrice": 3.2, "casePrice": 38.4, "taxRate": 10, "image": ""}, {"code": 120, "nameAr": "عصير فروتا هاواي + سكر (24 قنينة)", "nameDe": "Fruta Saft Hawaii + Zucker (24 Fl.)", "rawName": "عصير فروتا هاواي سكر + 24 قنينة", "category": "عصائر ومشروبات", "pack": "24 Flaschen", "unitPrice": 3.2, "casePrice": 38.4, "taxRate": 10, "image": ""}, {"code": 121, "nameAr": "عصير فروتا ليمي + سكر (24 قنينة)", "nameDe": "Fruta Saft Limette + Zucker (24 Fl.)", "rawName": "عصير فروتا ليمي سكر + 24 قنينة", "category": "عصائر ومشروبات", "pack": "24 Flaschen", "unitPrice": 3.2, "casePrice": 38.4, "taxRate": 10, "image": ""}, {"code": 122, "nameAr": "فاصوليا بيضاء (15 قطعة)", "nameDe": "Weiße Bohnen (15 Stk.)", "rawName": "فاصوليا ابيض () PCS15)", "category": "بقوليات وحبوب", "pack": "15 Pcs", "unitPrice": 2.0, "casePrice": 30.0, "taxRate": 10, "image": ""}, {"code": 123, "nameAr": "فاصوليا / بقوليات (20 قطعة)", "nameDe": "Hülsenfrüchte (20 Stk.)", "rawName": "201ف", "category": "بقوليات وحبوب", "pack": "20 Pcs", "unitPrice": 3.5, "casePrice": 70.0, "taxRate": 10, "image": ""}, {"code": 124, "nameAr": "فريكة 800غ (12 قطعة)", "nameDe": "Freekeh 800g (12 Stk.)", "rawName": "800 فريكة", "category": "حبوب وبرغل ومعكرونة", "pack": "12 Pcs × 800g", "unitPrice": 4.5, "casePrice": 54.0, "taxRate": 10, "image": ""}, {"code": 125, "nameAr": "فول عريض (15 قطعة)", "nameDe": "Saubohnen / Dicke Bohnen (15 Stk.)", "rawName": "فول عريض (PCs15)", "category": "بقوليات وحبوب", "pack": "15 Pcs", "unitPrice": 1.7, "casePrice": 25.5, "taxRate": 10, "image": ""}, {"code": 126, "nameAr": "فول مجروش (12 قطعة)", "nameDe": "Saubohnen geschält (12 Stk.)", "rawName": "فول مجروش () PCS12)", "category": "بقوليات وحبوب", "pack": "12 Pcs", "unitPrice": 1.5, "casePrice": 18.0, "taxRate": 10, "image": ""}, {"code": 127, "nameAr": "فول بالطحينة 800غ (12 قطعة)", "nameDe": "Ful mit Tahina 800g (12 Stk.)", "rawName": ")Pcs 12) 800g فل بالطحينية", "category": "مخللات ومعلبات", "pack": "12 Pcs × 800g", "unitPrice": 1.3, "casePrice": 15.6, "taxRate": 10, "image": ""}, {"code": 128, "nameAr": "فول مدمس 400غ (24 قطعة)", "nameDe": "Ful Mudammas 400g (24 Stk.)", "rawName": "24) 400g فول مدمس", "category": "مخللات ومعلبات", "pack": "24 Pcs × 400g", "unitPrice": 0.5, "casePrice": 12.0, "taxRate": 10, "image": ""}, {"code": 129, "nameAr": "فول مدمس 800غ (12 قطعة)", "nameDe": "Ful Mudammas 800g (12 Stk.)", "rawName": "12( 800 فول مدمس", "category": "مخللات ومعلبات", "pack": "12 Pcs × 800g", "unitPrice": 1.3, "casePrice": 15.6, "taxRate": 10, "image": ""}, {"code": 130, "nameAr": "فول سادة ناعم 800غ (12 قطعة)", "nameDe": "Ful natur fein 800g (12 Stk.)", "rawName": "فول سادة ناعم ) ( 12800g)", "category": "مخللات ومعلبات", "pack": "12 Pcs × 800g", "unitPrice": 1.2, "casePrice": 14.4, "taxRate": 10, "image": ""}, {"code": 131, "nameAr": "فول حامض ليمون 800غ (12 قطعة)", "nameDe": "Ful mit Zitrone 800g (12 Stk.)", "rawName": "فول حامض ليمون 800 () Pcs12)", "category": "مخللات ومعلبات", "pack": "12 Pcs × 800g", "unitPrice": 1.3, "casePrice": 15.6, "taxRate": 10, "image": ""}, {"code": 132, "nameAr": "قضامة مملحة بيضاء 5 كغ", "nameDe": "Geröstete Kichererbsen weiß gesalzen 5 kg", "rawName": "قضامه مملحة بيضاء 5K", "category": "بذور ومقرمشات وحلويات", "pack": "5 kg", "unitPrice": 5.5, "casePrice": 27.5, "taxRate": 10, "image": ""}, {"code": 133, "nameAr": "كاكو 100غ (12 قطعة)", "nameDe": "Kakao 100g (12 Stk.)", "rawName": "12( 100کاکو", "category": "عصائر ومشروبات", "pack": "12 Pcs × 100g", "unitPrice": 1.0, "casePrice": 12.0, "taxRate": 10, "image": ""}, {"code": 134, "nameAr": "كعك أكياس (16 قطعة)", "nameDe": "Gebäck / Ka'ak in Beuteln (16 Stk.)", "rawName": "كعك اكياس () PCS16)", "category": "بذور ومقرمشات وحلويات", "pack": "16 Pcs", "unitPrice": 1.5, "casePrice": 24.0, "taxRate": 10, "image": ""}, {"code": 135, "nameAr": "ماء زهر 750مل (12 قطعة)", "nameDe": "Orangenblütenwasser 750ml (12 Stk.)", "rawName": ")Pcs 12) 750mm ماء زهر", "category": "عصائر ومشروبات", "pack": "12 Pcs × 750ml", "unitPrice": 1.5, "casePrice": 18.0, "taxRate": 10, "image": ""}, {"code": 136, "nameAr": "ماء ورد / زهر 750مل (12 قطعة)", "nameDe": "Rosenwasser 750ml (12 Stk.)", "rawName": ")Pcs 12) 750mm", "category": "عصائر ومشروبات", "pack": "12 Pcs × 750ml", "unitPrice": 1.5, "casePrice": 18.0, "taxRate": 10, "image": ""}, {"code": 137, "nameAr": "محارم نايس 200 ورقة (20 قطعة)", "nameDe": "Nice Servietten/Tücher 200 Stk. (20 Pck.)", "rawName": "20( 2008 محارم نایس", "category": "محارم ومناديل", "pack": "20 Pcs × 200", "unitPrice": 1.1, "casePrice": 22.0, "taxRate": 20, "image": ""}, {"code": 138, "nameAr": "محارم شام 500 ورقة (40 قطعة)", "nameDe": "Sham Servietten/Tücher 500 Stk. (40 Pck.)", "rawName": "40 500 محارم شام", "category": "محارم ومناديل", "pack": "40 Pcs × 500", "unitPrice": 1.2, "casePrice": 48.0, "taxRate": 20, "image": ""}, {"code": 139, "nameAr": "محارم بيجتو 500غ (10 قطع)", "nameDe": "Pijto Tücher 500g (10 Pck.)", "rawName": "محارم بيجتو ) (Pcs 10500g", "category": "محارم ومناديل", "pack": "10 Pcs × 500g", "unitPrice": 1.5, "casePrice": 15.0, "taxRate": 20, "image": ""}, {"code": 140, "nameAr": "محارم تاب 600 ورقة (30 قطعة)", "nameDe": "Tap Servietten/Tücher 600 Stk. (30 Pck.)", "rawName": "30( 600 محارم تاب", "category": "محارم ومناديل", "pack": "30 Pcs × 600", "unitPrice": 1.3, "casePrice": 39.0, "taxRate": 20, "image": ""}, {"code": 141, "nameAr": "مخلل أحمر كبير 1250غ (6 قطع)", "nameDe": "Rote eingelegte Gurken/Gemüse groß 1250g (6 Stk.)", "rawName": "6 1250 مخلل احمر كبير", "category": "زيوت وخل وطراشي", "pack": "6 Pcs × 1250g", "unitPrice": 2.5, "casePrice": 13.2, "taxRate": 10, "image": ""}, {"code": 142, "nameAr": "خل 400مل (12 قطعة)", "nameDe": "Essig 400ml (12 Stk.)", "rawName": "400 خل", "category": "زيوت وخل وطراشي", "pack": "12 Pcs × 400ml", "unitPrice": 1.75, "casePrice": 21.0, "taxRate": 10, "image": ""}, {"code": 143, "nameAr": "مخلل خيار 600غ (6 قطع)", "nameDe": "Essiggurken 600g (6 Stk.)", "rawName": "مخلل خيار ) Pcs6600g)", "category": "زيوت وخل وطراشي", "pack": "6 Pcs × 600g", "unitPrice": 2.0, "casePrice": 12.0, "taxRate": 10, "image": ""}, {"code": 144, "nameAr": "مخلل خيار فريش 1800غ (4 قطع)", "nameDe": "Frische Essiggurken 1800g (4 Stk.)", "rawName": "مخلل خيار فريش 1800 () Pcs4)", "category": "زيوت وخل وطراشي", "pack": "4 Pcs × 1800g", "unitPrice": 5.5, "casePrice": 22.0, "taxRate": 10, "image": ""}, {"code": 145, "nameAr": "مكدوس ريدور 600غ (12 قطعة)", "nameDe": "Rêdûr Makdous 600g (12 Stk.)", "rawName": "مكدوس ريدور ) (Pcs 12600g)", "category": "زيوت وخل وطراشي", "pack": "12 Pcs × 600g", "unitPrice": 4.3, "casePrice": 51.6, "taxRate": 10, "image": ""}, {"code": 146, "nameAr": "مكدوس ريدور 1 كغ (12 قطعة)", "nameDe": "Rêdûr Makdous 1 kg (12 Stk.)", "rawName": "مكدوس ريدور 1 () 12)", "category": "زيوت وخل وطراشي", "pack": "12 Pcs × 1 kg", "unitPrice": 5.8, "casePrice": 69.6, "taxRate": 10, "image": ""}, {"code": 147, "nameAr": "مكدوس ريدور 2800غ (4 قطع)", "nameDe": "Rêdûr Makdous 2800g (4 Stk.)", "rawName": "مكدوس ريدور 2800 () Pcs4)", "category": "زيوت وخل وطراشي", "pack": "4 Pcs × 2800g", "unitPrice": 15.8, "casePrice": 63.2, "taxRate": 10, "image": ""}, {"code": 148, "nameAr": "ملح ليمون 750غ (24 قطعة)", "nameDe": "Zitronensäure 750g (24 Stk.)", "rawName": "Pc24( 750 ملح ليمون", "category": "بهارات وتوابل", "pack": "24 Pcs × 750g", "unitPrice": 3.3, "casePrice": 79.2, "taxRate": 10, "image": ""}, {"code": 149, "nameAr": "ملوخية ريدور الجديدة 200غ (20 قطعة)", "nameDe": "Rêdûr Mulukhiyah Neu 200g (20 Stk.)", "rawName": ")Pcs20) 200g ملوخية ريدور الجديدة", "category": "مخللات ومعلبات", "pack": "20 Pcs × 200g", "unitPrice": 2.4, "casePrice": 48.0, "taxRate": 10, "image": ""}, {"code": 150, "nameAr": "ورق عنب ريدور قزاز 1050غ (6 قطع)", "nameDe": "Rêdûr Weinblätter im Glas 1050g (6 Stk.)", "rawName": "Pcs6) 1050g ورق عنب ريدور قزاز", "category": "مخللات ومعلبات", "pack": "6 Pcs × 1050g", "unitPrice": 2.3, "casePrice": 13.8, "taxRate": 10, "image": ""}, {"code": 151, "nameAr": "ورق عنب ريدور قزاز 1050غ (12 قطعة)", "nameDe": "Rêdûr Weinblätter im Glas 1050g (12 Stk.)", "rawName": "ورق عنب ريدور قزاز ) Pcs121050g)", "category": "مخللات ومعلبات", "pack": "12 Pcs × 1050g", "unitPrice": 2.3, "casePrice": 27.6, "taxRate": 10, "image": ""}, {"code": 152, "nameAr": "ورق عنب ريدور قزاز 2800غ (4 قطع)", "nameDe": "Rêdûr Weinblätter im Glas 2800g (4 Stk.)", "rawName": "ورق عنب ريدور قزاز ) Pcs42800g)", "category": "مخللات ومعلبات", "pack": "4 Pcs × 2800g", "unitPrice": 5.5, "casePrice": 22.0, "taxRate": 10, "image": ""}, {"code": 153, "nameAr": "صنف 400غ (24 قطعة)", "nameDe": "Artikel 400g (24 Stk.)", "rawName": "400 النجي", "category": "مخللات ومعلبات", "pack": "24 Pcs × 400g", "unitPrice": 1.7, "casePrice": 40.8, "taxRate": 10, "image": ""}];
+
+    const CATEGORY_LABELS = {
+      "الكل": { ar: "جميع الأصناف", de: "Alle Artikel" },
+      "بهارات وتوابل": { ar: "بهارات وتوابل", de: "Gewürze & Kräuter" },
+      "بقوليات وحبوب": { ar: "بقوليات وحبوب", de: "Hülsenfrüchte & Körner" },
+      "حبوب وبرغل ومعكرونة": { ar: "حبوب وبرغل وسميد", de: "Bulgur, Reis & Grieß" },
+      "زيوت وخل وطراشي": { ar: "زيوت، زيتون ومخللات", de: "Öle, Oliven & Essig" },
+      "مخللات ومعلبات": { ar: "معلبات، دبس وورق عنب", de: "Konserven & Pasten" },
+      "بذور ومقرمشات وحلويات": { ar: "بذور، حلاوة ومقرمشات", de: "Kerne, Halva & Snacks" },
+      "عصائر ومشروبات": { ar: "عصائر ومشروبات", de: "Säfte & Getränke" },
+      "محارم ومناديل": { ar: "محارم ومناديل", de: "Servietten & Tücher" }
+    };
+
+    const UI_TEXT = {
+      ar: {
+        topTitle: "منصة مبيعات الجملة — Rêdûr Foodstuffs (Rewi AB)",
+        topSubtitle: "قائمة 11.2026 • الطلبات تُرسل إلى reduraustria@gmail.com • +4369020016299",
+        btnViewCards: "عرض البطاقات",
+        btnViewTable: "عرض الجدول",
+        btnLang: "Deutsch",
+        btnAdmin: "الإدارة / الأسعار والصور",
+        statTotalItemsLbl: "إجمالي الأصناف المتوفرة",
+        statShownItemsLbl: "الأصناف المعروضة حالياً",
+        statCartCountLbl: "أصناف مختارة في الفاتورة",
+        statCartTotalLbl: "إجمالي الفاتورة المبدئي",
+        searchPlaceholder: "ابحث باسم المادة أو رقم الكود (مثال: رز، زيتون، مكدوس، 73)...",
+        btnResetFilters: "إعادة ضبط الفلاتر",
+        cartTitle: "فاتورة الطلب (Bestellung)",
+        btnClearCart: "تفريغ",
+        lblCustomerCompany: "اسم السوبرماركت / الشركة",
+        customerCompanyPlaceholder: "مثال: سوبرماركت النور - فيينا",
+        lblCustomerUid: "رقم الضريبة (UID-Nummer)",
+        lblCustomerEmail: "البريد الإلكتروني للزبون (لاستلام نسخة الفاتورة)",
+        lblTaxMode: "نظام الضريبة (USt. Österreich)",
+        lblShippingAddress: "عنوان الشحن / ملاحظات التسليم",
+        shippingPlaceholder: "عنوان المحل أو موعد التوصيل...",
+        lblSubtotal: "المجموع الصافي (Netto):",
+        lblTaxAmount: "ضريبة القيمة المضافة (USt.):",
+        lblGrandTotal: "الإجمالي النهائي (Brutto):",
+        btnPreviewInvoice: "معاينة الفاتورة وطباعتها / PDF",
+        btnSendEmail: "إرسال الطلب إلى reduraustria@gmail.com",
+        btnSendWhatsapp: "إرسال الطلب عبر واتساب (+4369020016299)",
+        emptyCart: "السلة فارغة — أدخل عدد الكراتين أو الحزم المطلوبة من القائمة.",
+        thCode: "كود",
+        thProduct: "البضاعة / العبوة",
+        thUnit: "سعر القطعة",
+        thCase: "سعر الكرتون/الحزمة",
+        thQty: "الكمية (كرتون)",
+        thTotal: "المجموع",
+        caseLabel: "كرتون / حزمة",
+        unitLabel: "قطعة",
+        invModalTitle: "فاتورة طلب جملة رسمية"
+      },
+      de: {
+        topTitle: "B2B Großhandel Portal — Rêdûr Foodstuffs (Rewi AB)",
+        topSubtitle: "Preisliste 11.2026 • Bestellungen an reduraustria@gmail.com • +4369020016299",
+        btnViewCards: "Kartenansicht",
+        btnViewTable: "Tabellenansicht",
+        btnLang: "العربية",
+        btnAdmin: "Admin / Preise & Bilder",
+        statTotalItemsLbl: "Artikel gesamt",
+        statShownItemsLbl: "Angezeigte Artikel",
+        statCartCountLbl: "Positionen im Auftrag",
+        statCartTotalLbl: "Auftragswert (Brutto)",
+        searchPlaceholder: "Artikelname oder Code suchen (z. B. Reis, Oliven, 73)...",
+        btnResetFilters: "Filter zurücksetzen",
+        cartTitle: "Bestellschein / Rechnung",
+        btnClearCart: "Leeren",
+        lblCustomerCompany: "Name des Marktes / Unternehmens",
+        customerCompanyPlaceholder: "z. B. Supermarkt Wien",
+        lblCustomerUid: "Steuernummer / UID-Nummer",
+        lblCustomerEmail: "Kunden-E-Mail (für Rechnungskopie)",
+        lblTaxMode: "Steuerregelung (USt. Österreich)",
+        lblShippingAddress: "Lieferadresse / Lieferhinweise",
+        shippingPlaceholder: "Geschäftsadresse oder Wunschliefertermin...",
+        lblSubtotal: "Nettobetrag:",
+        lblTaxAmount: "Umsatzsteuer (USt.):",
+        lblGrandTotal: "Gesamtbetrag (Brutto):",
+        btnPreviewInvoice: "Rechnung anzeigen / Drucken / PDF",
+        btnSendEmail: "An reduraustria@gmail.com senden",
+        btnSendWhatsapp: "Per WhatsApp senden (+4369020016299)",
+        emptyCart: "Warenkorb leer — Geben Sie die gewünschte Kartonanzahl ein.",
+        thCode: "Code",
+        thProduct: "Artikel / Gebinde",
+        thUnit: "Einzelpreis",
+        thCase: "Karton / Gebinde",
+        thQty: "Menge (Ktn.)",
+        thTotal: "Summe",
+        caseLabel: "Karton",
+        unitLabel: "Stk.",
+        invModalTitle: "Offizielle Großhandelsbestellung"
+      }
+    };
+
+    let state = {
+      lang: localStorage.getItem("redur_lang") || "ar",
+      viewMode: "table",
+      selectedCategory: "الكل",
+      products: JSON.parse(localStorage.getItem("redur_products_v2")) || INITIAL_PRODUCTS,
+      cart: JSON.parse(localStorage.getItem("redur_cart")) || {},
+      customer: JSON.parse(localStorage.getItem("redur_customer")) || { company: "", uid: "", email: "" }
+    };
+
+    const SHEETS_SCRIPT_URL_KEY = "redur_sheets_url";
+    function getSheetsUrl() {
+      return (localStorage.getItem(SHEETS_SCRIPT_URL_KEY) || "").trim();
+    }
+    function setSheetsUrl(url) {
+      localStorage.setItem(SHEETS_SCRIPT_URL_KEY, (url || "").trim());
+    }
+
+    async function syncFromGoogleSheets(silent = false) {
+      const url = getSheetsUrl();
+      if (!url) {
+        if (!silent) alert(state.lang === "ar" ? "يرجى إدخال رابط Google Apps Script أولاً." : "Bitte zuerst die Google Apps Script URL eingeben.");
+        return;
+      }
+      try {
+        const res = await fetch(url);
+        const data = await res.json();
+        if (data && data.ok) {
+          if (Array.isArray(data.products) && data.products.length > 0) {
+            state.products = data.products;
+          }
+          saveState();
+          renderCatalog();
+          renderCart();
+          if (!silent) {
+            alert(state.lang === "ar" ? "تمت مزامنة الأسعار والصور من Google Sheets بنجاح." : "Daten erfolgreich aus Google Sheets synchronisiert.");
+          }
+        }
+      } catch (e) {
+        if (!silent) {
+          alert(state.lang === "ar" ? "تعذر الاتصال بـ Google Sheets. تحقق من صلاحية النشر (Anyone)." : "Verbindung zu Google Sheets fehlgeschlagen.");
+        }
+      }
+    }
+
+    async function logOrderToGoogleSheets(orderObj, sendEmailDirect = false) {
+      const url = getSheetsUrl();
+      if (!url) return false;
+      try {
+        await fetch(url, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({
+            action: "order",
+            invNo: orderObj.invNo,
+            company: orderObj.cust.company,
+            uid: orderObj.cust.uid,
+            email: orderObj.cust.email,
+            notes: orderObj.notes,
+            netto: orderObj.totals.netto,
+            tax: orderObj.taxExempt ? 0 : orderObj.totals.tax,
+            brutto: orderObj.totals.brutto,
+            text: orderObj.text,
+            sendEmail: sendEmailDirect
+          })
+        });
+        return true;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function saveSheetsConfig() {
+      const val = document.getElementById("sheetsUrlInput").value.trim();
+      setSheetsUrl(val);
+      syncFromGoogleSheets(false);
+    }
+
+    function saveCustomerInfo() {
+      state.customer = {
+        company: document.getElementById("customerCompany").value.trim(),
+        uid: document.getElementById("customerUid").value.trim(),
+        email: document.getElementById("customerEmail").value.trim()
+      };
+      saveState();
+    }
+
+    function saveState() {
+      localStorage.setItem("redur_lang", state.lang);
+      localStorage.setItem("redur_products_v2", JSON.stringify(state.products));
+      localStorage.setItem("redur_cart", JSON.stringify(state.cart));
+      localStorage.setItem("redur_customer", JSON.stringify(state.customer || { company: "", uid: "", email: "" }));
+    }
+
+    function formatEur(num) {
+      return Number(num || 0).toFixed(2).replace(".", ",") + " €";
+    }
+
+    function applyLanguage() {
+      const isAr = state.lang === "ar";
+      document.documentElement.lang = isAr ? "ar" : "de";
+      document.documentElement.dir = isAr ? "rtl" : "ltr";
+
+      const t = UI_TEXT[state.lang];
+      document.getElementById("topTitle").textContent = t.topTitle;
+      document.getElementById("topSubtitle").textContent = t.topSubtitle;
+      document.getElementById("btnViewMode").textContent = state.viewMode === "table" ? t.btnViewCards : t.btnViewTable;
+      document.getElementById("btnLang").textContent = t.btnLang;
+      document.getElementById("btnAdmin").textContent = t.btnAdmin;
+      document.getElementById("statTotalItemsLbl").textContent = t.statTotalItemsLbl;
+      document.getElementById("statShownItemsLbl").textContent = t.statShownItemsLbl;
+      document.getElementById("statCartCountLbl").textContent = t.statCartCountLbl;
+      document.getElementById("statCartTotalLbl").textContent = t.statCartTotalLbl;
+      document.getElementById("searchInput").placeholder = t.searchPlaceholder;
+      document.getElementById("btnResetFilters").textContent = t.btnResetFilters;
+      document.getElementById("cartTitle").textContent = t.cartTitle;
+      document.getElementById("btnClearCart").textContent = t.btnClearCart;
+      document.getElementById("lblCustomerCompany").textContent = t.lblCustomerCompany;
+      document.getElementById("customerCompany").placeholder = t.customerCompanyPlaceholder;
+      document.getElementById("lblCustomerUid").textContent = t.lblCustomerUid;
+      document.getElementById("lblCustomerEmail").textContent = t.lblCustomerEmail;
+      document.getElementById("lblTaxMode").textContent = t.lblTaxMode;
+      document.getElementById("lblShippingAddress").textContent = t.lblShippingAddress;
+      document.getElementById("shippingNotes").placeholder = t.shippingPlaceholder;
+      document.getElementById("lblSubtotal").textContent = t.lblSubtotal;
+      document.getElementById("lblTaxAmount").textContent = t.lblTaxAmount;
+      document.getElementById("lblGrandTotal").textContent = t.lblGrandTotal;
+      document.getElementById("btnPreviewInvoice").textContent = t.btnPreviewInvoice;
+      document.getElementById("btnSendEmail").textContent = t.btnSendEmail;
+      document.getElementById("btnSendWhatsapp").textContent = t.btnSendWhatsapp;
+      document.getElementById("invModalTitle").textContent = t.invModalTitle;
+
+      const taxSelect = document.getElementById("taxModeSelect");
+      taxSelect.options[0].text = isAr
+        ? "الضريبة النمساوية القياسية (10% غذاء / 20% محارم)"
+        : "Österreichische USt. (10% Lebensmittel / 20% Tücher)";
+      taxSelect.options[1].text = isAr
+        ? "إعفاء ضريبي EU (0% Reverse Charge - UID صالح)"
+        : "EU-Steuerbefreiung (0% Reverse Charge - gültige UID)";
+
+      renderCategoryPills();
+      renderCatalog();
+      renderCart();
+    }
+
+    function toggleLang() {
+      state.lang = state.lang === "ar" ? "de" : "ar";
+      saveState();
+      applyLanguage();
+      if (getSheetsUrl()) { syncFromGoogleSheets(true); }
+    }
+
+    function toggleViewMode() {
+      state.viewMode = state.viewMode === "table" ? "cards" : "table";
+      applyLanguage();
+      if (getSheetsUrl()) { syncFromGoogleSheets(true); }
+    }
+
+    function renderCategoryPills() {
+      const container = document.getElementById("categoryPills");
+      container.innerHTML = "";
+      Object.keys(CATEGORY_LABELS).forEach(cat => {
+        const btn = document.createElement("button");
+        btn.className = "cat-pill" + (state.selectedCategory === cat ? " active" : "");
+        btn.textContent = CATEGORY_LABELS[cat][state.lang];
+        btn.onclick = () => {
+          state.selectedCategory = cat;
+          renderCategoryPills();
+          renderCatalog();
+        };
+        container.appendChild(btn);
+      });
+    }
+
+    function resetFilters() {
+      state.selectedCategory = "الكل";
+      document.getElementById("searchInput").value = "";
+      renderCategoryPills();
+      renderCatalog();
+    }
+
+    function getFilteredProducts() {
+      const q = (document.getElementById("searchInput").value || "").trim().toLowerCase();
+      return state.products.filter(p => {
+        const matchCat = state.selectedCategory === "الكل" || p.category === state.selectedCategory;
+        const name = (state.lang === "ar" ? p.nameAr : p.nameDe).toLowerCase();
+        const raw = (p.rawName || "").toLowerCase();
+        const codeStr = String(p.code);
+        const matchSearch = !q || name.includes(q) || raw.includes(q) || codeStr === q || codeStr.includes(q);
+        return matchCat && matchSearch;
+      });
+    }
+
+    function setQty(code, qtyVal) {
+      const qty = Math.max(0, parseInt(qtyVal || "0", 10) || 0);
+      if (qty === 0) {
+        delete state.cart[code];
+      } else {
+        state.cart[code] = qty;
+      }
+      saveState();
+      renderCart();
+      updateStats(getFilteredProducts().length);
+    }
+
+    function renderCatalog() {
+      const list = getFilteredProducts();
+      const container = document.getElementById("catalogContainer");
+      const t = UI_TEXT[state.lang];
+      updateStats(list.length);
+
+      if (list.length === 0) {
+        container.innerHTML = `<div class="controls-panel" style="text-align:center; padding:32px; color:var(--muted);">${
+          state.lang === "ar" ? "لا توجد أصناف مطابقة للبحث." : "Keine passenden Artikel gefunden."
+        }</div>`;
+        return;
+      }
+
+      if (state.viewMode === "table") {
+        let rowsHtml = "";
+        list.forEach(p => {
+          const qty = state.cart[p.code] || 0;
+          const lineTotal = qty * p.casePrice;
+          const displayName = state.lang === "ar" ? p.nameAr : p.nameDe;
+          const thumbHtml = p.image
+            ? `<img src="${p.image}" alt="${displayName}" class="prod-thumb" onerror="this.style.display='none'" />`
+            : `<div class="prod-thumb">📦</div>`;
+
+          rowsHtml += `
+            <tr>
+              <td><span class="code-badge">#${p.code}</span></td>
+              <td>
+                <div class="prod-cell">
+                  ${thumbHtml}
+                  <div>
+                    <div style="font-weight:700;">${displayName}</div>
+                    <div class="prod-sub">${p.pack} • USt. ${p.taxRate}%</div>
+                  </div>
+                </div>
+              </td>
+              <td><span class="price-unit">${formatEur(p.unitPrice)}</span></td>
+              <td><span class="price-case">${formatEur(p.casePrice)}</span></td>
+              <td>
+                <input type="number" min="0" class="qty-input" value="${qty}" onchange="setQty(${p.code}, this.value)" />
+              </td>
+              <td><strong>${formatEur(lineTotal)}</strong></td>
+            </tr>
+          `;
+        });
+
+        container.innerHTML = `
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>${t.thCode}</th>
+                  <th>${t.thProduct}</th>
+                  <th>${t.thUnit}</th>
+                  <th>${t.thCase}</th>
+                  <th>${t.thQty}</th>
+                  <th>${t.thTotal}</th>
+                </tr>
+              </thead>
+              <tbody>${rowsHtml}</tbody>
+            </table>
+          </div>
+        `;
+      } else {
+        let cardsHtml = "";
+        list.forEach(p => {
+          const qty = state.cart[p.code] || 0;
+          const displayName = state.lang === "ar" ? p.nameAr : p.nameDe;
+          const imgHtml = p.image
+            ? `<img src="${p.image}" alt="${displayName}" class="prod-card-img" onerror="this.outerHTML='<div class=prod-card-img>📦</div>'" />`
+            : `<div class="prod-card-img">📦</div>`;
+
+          cardsHtml += `
+            <div class="prod-card">
+              <div>
+                ${imgHtml}
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-top:10px;">
+                  <span class="code-badge">#${p.code}</span>
+                  <span class="prod-sub">USt. ${p.taxRate}%</span>
+                </div>
+                <div style="font-weight:700; margin-top:6px;">${displayName}</div>
+                <div class="prod-sub">${p.pack}</div>
+              </div>
+              <div>
+                <div style="display:flex; justify-content:space-between; align-items:baseline; margin-bottom:8px;">
+                  <span class="price-unit">${t.unitLabel}: ${formatEur(p.unitPrice)}</span>
+                  <span class="price-case">${formatEur(p.casePrice)}</span>
+                </div>
+                <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+                  <span class="prod-sub">${t.caseLabel}:</span>
+                  <input type="number" min="0" class="qty-input" value="${qty}" onchange="setQty(${p.code}, this.value)" />
+                </div>
+              </div>
+            </div>
+          `;
+        });
+        container.innerHTML = `<div class="cards-grid">${cardsHtml}</div>`;
+      }
+    }
+
+    function calculateTotals() {
+      const taxExempt = document.getElementById("taxModeSelect").value === "eu_exempt";
+      let netto = 0;
+      let tax = 0;
+      let count = 0;
+
+      Object.entries(state.cart).forEach(([codeStr, qty]) => {
+        const prod = state.products.find(p => p.code === Number(codeStr));
+        if (!prod || qty <= 0) return;
+        const lineNetto = prod.casePrice * qty;
+        const lineTax = taxExempt ? 0 : lineNetto * (prod.taxRate / 100);
+        netto += lineNetto;
+        tax += lineTax;
+        count += 1;
+      });
+
+      return {
+        netto,
+        tax,
+        brutto: netto + tax,
+        count
+      };
+    }
+
+    function updateStats(shownCount) {
+      const totals = calculateTotals();
+      document.getElementById("statTotalItems").textContent = state.products.length;
+      document.getElementById("statShownItems").textContent = shownCount;
+      document.getElementById("statCartCount").textContent = totals.count;
+      document.getElementById("statCartTotal").textContent = formatEur(totals.brutto);
+    }
+
+    function renderCart() {
+      const listEl = document.getElementById("cartItemsList");
+      const t = UI_TEXT[state.lang];
+      const entries = Object.entries(state.cart).filter(([, q]) => q > 0);
+
+      if (entries.length === 0) {
+        listEl.innerHTML = `<p style="color:var(--muted); font-size:0.84rem; padding:12px 0;">${t.emptyCart}</p>`;
+      } else {
+        listEl.innerHTML = entries.map(([codeStr, qty]) => {
+          const p = state.products.find(item => item.code === Number(codeStr));
+          if (!p) return "";
+          const name = state.lang === "ar" ? p.nameAr : p.nameDe;
+          return `
+            <div class="cart-item">
+              <div>
+                <div style="font-weight:700;">#${p.code} — ${name}</div>
+                <div class="prod-sub">${qty} × ${formatEur(p.casePrice)}</div>
+              </div>
+              <div style="display:flex; align-items:center; gap:6px;">
+                <strong>${formatEur(qty * p.casePrice)}</strong>
+                <button class="btn btn-danger btn-sm" onclick="setQty(${p.code}, 0)">×</button>
+              </div>
+            </div>
+          `;
+        }).join("");
+      }
+
+      const totals = calculateTotals();
+      document.getElementById("cartNetto").textContent = formatEur(totals.netto);
+      document.getElementById("cartTax").textContent = formatEur(totals.tax);
+      document.getElementById("cartBrutto").textContent = formatEur(totals.brutto);
+      updateStats(getFilteredProducts().length);
+    }
+
+    function clearCart() {
+      state.cart = {};
+      saveState();
+      renderCart();
+      renderCatalog();
+    }
+
+    function buildOrderText() {
+      saveCustomerInfo();
+      const totals = calculateTotals();
+      const cust = state.customer && (state.customer.company || state.customer.uid || state.customer.email)
+        ? state.customer
+        : { company: state.lang === "ar" ? "زبون جملة" : "Großhandelskunde", uid: "-", email: "-" };
+      const notes = document.getElementById("shippingNotes").value.trim();
+      const taxExempt = document.getElementById("taxModeSelect").value === "eu_exempt";
+      const invNo = "RD-" + new Date().toISOString().slice(0, 10).replace(/-/g, "") + "-" + Math.floor(100 + Math.random() * 900);
+
+      let lines = [
+        `Rêdûr Foodstuffs (Rewi AB) — طلب جملة / Bestellung`,
+        `رقم الطلب: ${invNo}`,
+        `التاريخ: ${new Date().toLocaleDateString("de-AT")}`,
+        `الزبون: ${cust.company || "-"} | UID: ${cust.uid || "-"}`,
+        `البريد الإلكتروني للزبون: ${cust.email || "-"}`,
+        notes ? `ملاحظات / عنوان الشحن: ${notes}` : "",
+        `------------------------------------------`
+      ].filter(Boolean);
+
+      Object.entries(state.cart).forEach(([codeStr, qty]) => {
+        const p = state.products.find(item => item.code === Number(codeStr));
+        if (!p || qty <= 0) return;
+        lines.push(`#${p.code} | ${p.nameAr} (${p.nameDe}) | الكمية: ${qty} × ${formatEur(p.casePrice)} = ${formatEur(qty * p.casePrice)}`);
+      });
+
+      lines.push(`------------------------------------------`);
+      lines.push(`Netto: ${formatEur(totals.netto)}`);
+      lines.push(taxExempt ? `USt.: 0,00 € (EU Reverse Charge)` : `USt.: ${formatEur(totals.tax)}`);
+      lines.push(`Brutto: ${formatEur(totals.brutto)}`);
+      return { text: lines.join("\n"), invNo, totals, cust, notes, taxExempt };
+    }
+
+    function openInvoiceModal() {
+      const order = buildOrderText();
+      const area = document.getElementById("invoicePrintArea");
+      let rows = "";
+      Object.entries(state.cart).forEach(([codeStr, qty]) => {
+        const p = state.products.find(item => item.code === Number(codeStr));
+        if (!p || qty <= 0) return;
+        const name = state.lang === "ar" ? p.nameAr : p.nameDe;
+        rows += `
+          <tr>
+            <td>#${p.code}</td>
+            <td><strong>${name}</strong><br><span class="prod-sub">${p.pack}</span></td>
+            <td>${qty}</td>
+            <td>${formatEur(p.casePrice)}</td>
+            <td>${order.taxExempt ? 0 : p.taxRate}%</td>
+            <td><strong>${formatEur(qty * p.casePrice)}</strong></td>
+          </tr>
+        `;
+      });
+
+      area.innerHTML = `
+        <div class="invoice-top">
+          <div>
+            <h2 style="color:var(--primary);">RÊDÛR FOODSTUFFS</h2>
+            <p style="font-size:0.84rem; color:var(--muted);">Rewi AB • Tel / WhatsApp: +4369020016299 • reduraustria@gmail.com</p>
+          </div>
+          <div style="text-align:left;">
+            <strong>${order.invNo}</strong><br>
+            <span class="prod-sub">${new Date().toLocaleDateString("de-AT")}</span>
+          </div>
+        </div>
+        <div style="margin-bottom:14px; font-size:0.86rem;">
+          <strong>${state.lang === "ar" ? "بيانات الزبون:" : "Kundendaten:"}</strong>
+          ${order.cust.company || "-"} | UID: ${order.cust.uid || "-"} | ${order.cust.email || "-"}
+          ${order.notes ? `<br><strong>${state.lang === "ar" ? "الشحن:" : "Lieferung:"}</strong> ${order.notes}` : ""}
+        </div>
+        <table style="margin-bottom:14px;">
+          <thead>
+            <tr>
+              <th>Code</th>
+              <th>${state.lang === "ar" ? "الصنف" : "Artikel"}</th>
+              <th>${state.lang === "ar" ? "العدد" : "Menge"}</th>
+              <th>${state.lang === "ar" ? "سعر الكرتون" : "Kartonpreis"}</th>
+              <th>USt.</th>
+              <th>${state.lang === "ar" ? "المجموع" : "Summe"}</th>
+            </tr>
+          </thead>
+          <tbody>${rows || `<tr><td colspan="6" style="text-align:center;">-</td></tr>`}</tbody>
+        </table>
+        <div style="max-width:300px; margin-inline-start:auto;">
+          <div class="summary-row"><span>Netto:</span><strong>${formatEur(order.totals.netto)}</strong></div>
+          <div class="summary-row"><span>USt.:</span><strong>${order.taxExempt ? "0,00 € (EU)" : formatEur(order.totals.tax)}</strong></div>
+          <div class="summary-row total"><span>Brutto:</span><span>${formatEur(order.taxExempt ? order.totals.netto : order.totals.brutto)}</span></div>
+        </div>
+      `;
+
+      document.getElementById("invoiceModal").classList.add("open");
+    }
+
+    function submitOrderByEmail() {
+      if (Object.keys(state.cart).length === 0) {
+        alert(state.lang === "ar" ? "يرجى إضافة أصناف إلى الطلب أولاً." : "Bitte zuerst Artikel auswählen.");
+        return;
+      }
+      const order = buildOrderText();
+      logOrderToGoogleSheets(order, true);
+      const subject = encodeURIComponent(`طلب جملة جديد ${order.invNo} — ${order.cust.company || ""}`);
+      const body = encodeURIComponent(order.text);
+      window.location.href = `mailto:reduraustria@gmail.com?subject=${subject}&body=${body}`;
+    }
+
+    function submitOrderByWhatsApp() {
+      if (Object.keys(state.cart).length === 0) {
+        alert(state.lang === "ar" ? "يرجى إضافة أصناف إلى الطلب أولاً." : "Bitte zuerst Artikel auswählen.");
+        return;
+      }
+      const order = buildOrderText();
+      logOrderToGoogleSheets(order, false);
+      const url = "https://wa.me/4369020016299?text=" + encodeURIComponent(order.text);
+      window.open(url, "_blank");
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove("open");
+    }
+
+    function openAdminModal() {
+      document.getElementById("adminModal").classList.add("open");
+    }
+
+    function unlockAdmin() {
+      const pin = document.getElementById("adminPinInput").value.trim();
+      if (pin === "MS-2017-ms") {
+        document.getElementById("adminPinGate").style.display = "none";
+        document.getElementById("adminPanelContent").style.display = "block";
+        document.getElementById("sheetsUrlInput").value = getSheetsUrl();
+        renderAdminProducts();
+      } else {
+        alert(state.lang === "ar" ? "رمز الإدارة غير صحيح" : "Falscher Admin-PIN");
+      }
+    }
+
+    function updateProductAdmin(code, field, val) {
+      const prod = state.products.find(p => p.code === code);
+      if (!prod) return;
+      if (field === "unitPrice" || field === "casePrice") {
+        prod[field] = Math.max(0, parseFloat(String(val).replace(",", ".")) || 0);
+      } else if (field === "image") {
+        prod.image = val.trim();
+      }
+      saveState();
+      renderCatalog();
+      renderCart();
+    }
+
+    function renderAdminProducts() {
+      const q = (document.getElementById("adminSearchInput").value || "").trim().toLowerCase();
+      const el = document.getElementById("adminProductsList");
+      const matches = state.products.filter(p =>
+        !q || p.nameAr.toLowerCase().includes(q) || p.nameDe.toLowerCase().includes(q) || String(p.code).includes(q)
+      ).slice(0, 40);
+
+      el.innerHTML = matches.map(p => `
+        <div style="display:grid; grid-template-columns: 70px 1fr 100px 110px 1.2fr; gap:8px; align-items:center; padding:8px 0; border-bottom:1px solid #f1f5f9;">
+          <span class="code-badge">#${p.code}</span>
+          <span style="font-size:0.82rem; font-weight:600;">${p.nameAr}</span>
+          <input type="number" step="0.05" class="form-control" value="${p.unitPrice}" onchange="updateProductAdmin(${p.code}, 'unitPrice', this.value)" title="سعر القطعة" />
+          <input type="number" step="0.05" class="form-control" value="${p.casePrice}" onchange="updateProductAdmin(${p.code}, 'casePrice', this.value)" title="سعر الكرتون" />
+          <input type="text" class="form-control" value="${p.image || ""}" placeholder="رابط الصورة https://..." onchange="updateProductAdmin(${p.code}, 'image', this.value)" />
+        </div>
+      `).join("");
+    }
+
+    let deferredInstallPrompt = null;
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      const btn = document.getElementById("btnInstallApp");
+      if (btn) btn.style.display = "inline-flex";
+    });
+
+    async function installPwaApp() {
+      if (!deferredInstallPrompt) return;
+      deferredInstallPrompt.prompt();
+      await deferredInstallPrompt.userChoice;
+      deferredInstallPrompt = null;
+      const btn = document.getElementById("btnInstallApp");
+      if (btn) btn.style.display = "none";
+    }
+
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      });
+    }
+
+    // التهيئة الأولية
+    if (state.customer) {
+      document.getElementById("customerCompany").value = state.customer.company || "";
+      document.getElementById("customerUid").value = state.customer.uid || "";
+      document.getElementById("customerEmail").value = state.customer.email || "";
+    }
+    applyLanguage();
+    if (getSheetsUrl()) { syncFromGoogleSheets(true); }
+  </script>
+</body>
+</html>
