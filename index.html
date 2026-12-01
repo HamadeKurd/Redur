@@ -592,10 +592,12 @@
       .invoice-top {
         display: flex !important;
         justify-content: space-between !important;
-        align-items: flex-start !important;
-        gap: 12px !important;
-        padding-bottom: 10px !important;
+        align-items: stretch !important;
+        gap: 0 !important;
+        padding: 0 !important;
         margin-bottom: 12px !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
       }
 
       #invoicePrintArea table {
@@ -621,6 +623,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Rêdûr B2B" />
   <link rel="apple-touch-icon" href="icon-192.png" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 </head>
 <body>
 
@@ -1283,7 +1286,9 @@
       const invNo = "RD-" + new Date().toISOString().slice(0, 10).replace(/-/g, "") + "-" + Math.floor(100 + Math.random() * 900);
 
       let lines = [
-        `Rêdûr Foodstuffs (Rewi AB) — طلب جملة / Bestellung`,
+        `REDUR — Lebensmittel & Spezialitäten (Kalid Omar)`,
+        `Uhlstraße 7 · 2504 Sooß · Österreich | UID-Nr.: ATU8353121215`,
+        `Tel.: +43 690 20016299 · E-Mail: reduraustria@gmail.com`,
         `رقم الطلب: ${invNo}`,
         `التاريخ: ${new Date().toLocaleDateString("de-AT")}`,
         `الزبون: ${cust.company || "-"} | UID: ${cust.uid || "-"}`,
@@ -1305,8 +1310,7 @@
       return { text: lines.join("\n"), invNo, totals, cust, notes, taxExempt };
     }
 
-    function openInvoiceModal() {
-      const order = buildOrderText();
+    function populateInvoiceArea(order) {
       const area = document.getElementById("invoicePrintArea");
       let rows = "";
       Object.entries(state.cart).forEach(([codeStr, qty]) => {
@@ -1326,14 +1330,20 @@
       });
 
       area.innerHTML = `
-        <div class="invoice-top">
-          <div>
-            <h2 style="color:var(--primary);">RÊDÛR FOODSTUFFS</h2>
-            <p style="font-size:0.84rem; color:var(--muted);">Rewi AB • Tel / WhatsApp: +4369020016299 • reduraustria@gmail.com</p>
+        <div class="invoice-top" style="display:flex; align-items:stretch; justify-content:space-between; border:1px solid #d1d5db; border-bottom:3px solid #136f63; border-radius:8px; overflow:hidden; padding:0; margin-bottom:16px; background:#f3f5f6; direction:ltr;">
+          <div style="background:#136f63; color:#ffffff; padding:18px 24px; min-width:220px; display:flex; flex-direction:column; justify-content:center; text-align:left;">
+            <div style="font-size:1.75rem; font-weight:800; letter-spacing:0.5px; line-height:1.1;">REDUR</div>
+            <div style="font-size:0.84rem; font-weight:700; margin-top:6px;">Lebensmittel &amp; Spezialitäten</div>
           </div>
-          <div style="text-align:left;">
-            <strong>${order.invNo}</strong><br>
-            <span class="prod-sub">${new Date().toLocaleDateString("de-AT")}</span>
+          <div style="flex:1; padding:14px 20px; color:#2b343b; font-size:0.85rem; line-height:1.55; text-align:left; display:flex; flex-direction:column; justify-content:center;">
+            <div style="font-weight:700; font-size:0.95rem;">Kalid Omar</div>
+            <div>Uhlstraße 7 · 2504 Sooß · Österreich</div>
+            <div>Tel.: +43 690 20016299 · E-Mail: reduraustria@gmail.com</div>
+            <div>UID-Nr.: ATU8353121215</div>
+          </div>
+          <div style="padding:14px 18px; text-align:right; display:flex; flex-direction:column; justify-content:center; border-left:1px solid #e2e8f0; background:#ffffff;">
+            <strong style="color:#136f63; font-size:0.95rem;">${order.invNo}</strong>
+            <span class="prod-sub" style="margin-top:4px;">${new Date().toLocaleDateString("de-AT")}</span>
           </div>
         </div>
         <div style="margin-bottom:14px; font-size:0.86rem;">
@@ -1360,30 +1370,109 @@
           <div class="summary-row total"><span>Brutto:</span><span>${formatEur(order.taxExempt ? order.totals.netto : order.totals.brutto)}</span></div>
         </div>
       `;
+    }
 
+    function openInvoiceModal() {
+      const order = buildOrderText();
+      populateInvoiceArea(order);
       document.getElementById("invoiceModal").classList.add("open");
     }
 
-    function submitOrderByEmail() {
+    async function generateInvoicePdfFile(order) {
+      populateInvoiceArea(order);
+      const sourceEl = document.getElementById("invoicePrintArea");
+      const clone = sourceEl.cloneNode(true);
+      clone.style.width = "760px";
+      clone.style.padding = "18px";
+      clone.style.background = "#ffffff";
+      clone.style.border = "none";
+      clone.style.direction = document.documentElement.dir || "rtl";
+
+      const wrapper = document.createElement("div");
+      wrapper.style.position = "fixed";
+      wrapper.style.left = "-9999px";
+      wrapper.style.top = "0";
+      wrapper.style.zIndex = "-1";
+      wrapper.appendChild(clone);
+      document.body.appendChild(wrapper);
+
+      const fileName = `${order.invNo}.pdf`;
+      try {
+        if (typeof html2pdf !== "undefined") {
+          const opt = {
+            margin: [8, 8, 8, 8],
+            filename: fileName,
+            image: { type: "jpeg", quality: 0.98 },
+            html2canvas: { scale: 2, useCORS: true, logging: false },
+            jsPDF: { unit: "mm", format: "a4", orientation: "portrait" }
+          };
+          const worker = html2pdf().set(opt).from(clone);
+          const blob = await worker.outputPdf("blob");
+          await worker.save();
+          return new File([blob], fileName, { type: "application/pdf" });
+        }
+      } catch (err) {
+        console.error("PDF generation error:", err);
+      } finally {
+        document.body.removeChild(wrapper);
+      }
+      return null;
+    }
+
+    async function submitOrderByEmail() {
       if (Object.keys(state.cart).length === 0) {
         alert(state.lang === "ar" ? "يرجى إضافة أصناف إلى الطلب أولاً." : "Bitte zuerst Artikel auswählen.");
         return;
       }
       const order = buildOrderText();
       logOrderToGoogleSheets(order, true);
+      const pdfFile = await generateInvoicePdfFile(order);
+
+      const pdfNote = state.lang === "ar"
+        ? `
+
+(ملاحظة: تم تنزيل ملف الفاتورة ${order.invNo}.pdf على جهازك — يرجى إرفاقه في هذه الرسالة)`
+        : `
+
+(Hinweis: Die Rechnungs-PDF ${order.invNo}.pdf wurde heruntergeladen — bitte an diese E-Mail anhängen)`;
+
       const subject = encodeURIComponent(`طلب جملة جديد ${order.invNo} — ${order.cust.company || ""}`);
-      const body = encodeURIComponent(order.text);
+      const body = encodeURIComponent(order.text + (pdfFile ? pdfNote : ""));
       window.location.href = `mailto:reduraustria@gmail.com?subject=${subject}&body=${body}`;
     }
 
-    function submitOrderByWhatsApp() {
+    async function submitOrderByWhatsApp() {
       if (Object.keys(state.cart).length === 0) {
         alert(state.lang === "ar" ? "يرجى إضافة أصناف إلى الطلب أولاً." : "Bitte zuerst Artikel auswählen.");
         return;
       }
       const order = buildOrderText();
       logOrderToGoogleSheets(order, false);
-      const url = "https://wa.me/4369020016299?text=" + encodeURIComponent(order.text);
+      const pdfFile = await generateInvoicePdfFile(order);
+
+      // On mobile browsers supporting Web Share API with files, offer direct PDF sharing
+      if (pdfFile && navigator.canShare && navigator.canShare({ files: [pdfFile] })) {
+        try {
+          await navigator.share({
+            files: [pdfFile],
+            title: order.invNo,
+            text: order.text
+          });
+          return;
+        } catch (e) {
+          // Fallback to WhatsApp link if user cancels or share fails
+        }
+      }
+
+      const pdfNote = state.lang === "ar"
+        ? `
+
+(تم حفظ ملف الفاتورة ${order.invNo}.pdf على جهازك لإرفاقه في المحادثة)`
+        : `
+
+(Rechnungs-PDF ${order.invNo}.pdf wurde zum Anhängen heruntergeladen)`;
+
+      const url = "https://wa.me/4369020016299?text=" + encodeURIComponent(order.text + (pdfFile ? pdfNote : ""));
       window.open(url, "_blank");
     }
 
