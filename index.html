@@ -1424,19 +1424,33 @@
         alert(state.lang === "ar" ? "يرجى إضافة أصناف إلى الطلب أولاً." : "Bitte zuerst Artikel auswählen.");
         return;
       }
+
       const order = buildOrderText();
       logOrderToGoogleSheets(order, true);
       const pdfFile = await generateInvoicePdfFile(order);
 
+      const subjectText = state.lang === "ar"
+        ? `طلب جملة جديد ${order.invNo} — ${order.cust.company || ""}`
+        : `Großhandelsbestellung ${order.invNo} — ${order.cust.company || ""}`;
+
+      if (pdfFile && navigator.canShare && navigator.canShare({ files: [pdfFile] })) {
+        try {
+          await navigator.share({
+            title: subjectText,
+            text: order.text,
+            files: [pdfFile]
+          });
+          return;
+        } catch (e) {
+          // Fallback to mailto if user cancels or share fails
+        }
+      }
+
       const pdfNote = state.lang === "ar"
-        ? `
+        ? `\n\n(ملاحظة: تم تنزيل ملف الفاتورة ${order.invNo}.pdf على جهازك — يرجى إرفاقه في هذه الرسالة)`
+        : `\n\n(Hinweis: Die Rechnungs-PDF ${order.invNo}.pdf wurde heruntergeladen — bitte an diese E-Mail anhängen)`;
 
-(ملاحظة: تم تنزيل ملف الفاتورة ${order.invNo}.pdf على جهازك — يرجى إرفاقه في هذه الرسالة)`
-        : `
-
-(Hinweis: Die Rechnungs-PDF ${order.invNo}.pdf wurde heruntergeladen — bitte an diese E-Mail anhängen)`;
-
-      const subject = encodeURIComponent(`طلب جملة جديد ${order.invNo} — ${order.cust.company || ""}`);
+      const subject = encodeURIComponent(subjectText);
       const body = encodeURIComponent(order.text + (pdfFile ? pdfNote : ""));
       window.location.href = `mailto:reduraustria@gmail.com?subject=${subject}&body=${body}`;
     }
